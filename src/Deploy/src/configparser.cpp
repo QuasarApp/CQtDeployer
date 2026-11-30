@@ -1949,9 +1949,13 @@ ConfigParser::ConfigParser(FileManager *filemanager, PluginsParser *pluginsParse
     assert(_scaner);
     assert(_packing);
 
-    _config.appDir = QuasarAppUtils::Params::getCurrentExecutableDir();
-    if (_config.appDir.right(4) == "/bin") {
-        _config.appDir = _config.appDir.left(_config.appDir.size() - 4);
+    if (QuasarAppUtils::PlatformUtils::isSnap()) {
+        _config.appDir =  QuasarAppUtils::PlatformUtils::snapRootFS() + "/snap/cqtdeployer/current";
+    } else {
+        _config.appDir = QuasarAppUtils::Params::getCurrentExecutableDir();
+        if (_config.appDir.right(4) == "/bin") {
+            _config.appDir = _config.appDir.left(_config.appDir.size() - 4);
+        }
     }
 
     qDebug() << "appDir = " + _config.appDir;
