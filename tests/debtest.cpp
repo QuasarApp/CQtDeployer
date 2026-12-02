@@ -174,7 +174,7 @@ void DebTest::optionTableCheck() {
              "The deb option is not registered in the options table");
     if (debOption != nullptr) {
         QCOMPARE(debOption->names(), (QStringList() << "deb" << "-deb"));
-        QVERIFY(!debOption->isDepricated());
+        QVERIFY(!debOption->isDeprecated());
     }
 
     // The debOut option is registered in the options table.
@@ -182,7 +182,7 @@ void DebTest::optionTableCheck() {
              "The -debOut option is not registered in the options table");
     if (debOutOption != nullptr) {
         QCOMPARE(debOutOption->names(), (QStringList() << "-debOut"));
-        QVERIFY(!debOutOption->isDepricated());
+        QVERIFY(!debOutOption->isDeprecated());
     }
 
     // The license option is registered in the options table: the license
@@ -192,7 +192,7 @@ void DebTest::optionTableCheck() {
              "The -license option is not registered in the options table");
     if (licenseOption != nullptr) {
         QCOMPARE(licenseOption->names(), (QStringList() << "-license"));
-        QVERIFY(!licenseOption->isDepricated());
+        QVERIFY(!licenseOption->isDeprecated());
         QVERIFY(licenseOption->description().contains("deb", Qt::CaseInsensitive));
         QVERIFY(licenseOption->description().contains("copyright", Qt::CaseInsensitive));
         QVERIFY(licenseOption->example().contains("license"));

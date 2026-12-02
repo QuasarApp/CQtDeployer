@@ -203,7 +203,7 @@ void AppImageTest::optionTableCheck() {
              "The appimage option is not registered in the options table");
     if (appimageOption != nullptr) {
         QCOMPARE(appimageOption->names(), (QStringList() << "appimage"));
-        QVERIFY(!appimageOption->isDepricated());
+        QVERIFY(!appimageOption->isDeprecated());
     }
 }
 
