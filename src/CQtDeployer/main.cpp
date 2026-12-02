@@ -11,7 +11,7 @@
 #include <QFileInfo>
 #include <QList>
 #include <deploy.h>
-#include <qalogger.h>
+#include "Utils/qalogger.h"
 
 int main(int argc, char *argv[]) {
 
