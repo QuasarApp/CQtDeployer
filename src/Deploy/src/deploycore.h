@@ -14,7 +14,7 @@
 #include <QSet>
 #include <memory>
 #include "deploy_global.h"
-#include <params.h>
+#include "Params/params.h"
 
 namespace LIEF {
 namespace MachO {

@@ -25,7 +25,7 @@
 #include <distromodule.h>
 #include <filemanager.h>
 #include <packagecontrol.h>
-#include <params.h>
+#include "Params/params.h"
 
 namespace {
 

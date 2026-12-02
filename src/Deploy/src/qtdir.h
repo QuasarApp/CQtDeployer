@@ -9,7 +9,7 @@
 #define QTDIR_H
 
 #include <QDir>
-#include <humanreadableobject.h>
+#include "Utils/humanreadableobject.h"
 #include "deploy_global.h"
 #include "deploycore.h"
 

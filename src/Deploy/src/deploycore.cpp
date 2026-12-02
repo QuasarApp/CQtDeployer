@@ -16,7 +16,7 @@
 #include <QProcess>
 #include <configparser.h>
 #include <iostream>
-#include <qaplatformutils.h>
+#include "Utils/qaplatformutils.h"
 
 #include <LIEF/MachO.hpp>
 
