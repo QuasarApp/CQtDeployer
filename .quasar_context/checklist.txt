@@ -1,0 +1,33 @@
+# =================================================================================================================== #
+#
+# Issue: CI build failure on ubuntu-24.04-arm (ARM64) due to missing ARM64 toolchain files
+#
+# Root Cause: The crossplatform toolchain files for Linux ARM64 (Aarch64) were missing:
+# - submodules/QuasarAppLib/CMake/crossplatform/Linux/linux-aarch64-g++.cmake
+# - submodules/QuasarAppLib/CMake/crossplatform/Linux/utils/linux-base.cmake
+#
+# Solution: Created the missing ARM64 toolchain files following the pattern of existing
+# Linux and Windows toolchain files.
+#
+# Files Created:
+# 1. submodules/QuasarAppLib/CMake/crossplatform/Linux/linux-aarch64-g++.cmake
+#    - Sets up ARM64 target platform
+#    - Defines BASE_COMPILLER_NAME and PLATFORM_COMPILLER_NAME
+#    - Includes linux-base.cmake
+#
+# 2. submodules/QuasarAppLib/CMake/crossplatform/Linux/utils/linux-base.cmake
+#    - Common Linux toolchain base utilities
+#    - Sets CMAKE_SYSTEM_NAME to Linux
+#    - Defines CMAKE_C_COMPILER and CMAKE_CXX_COMPILER for Linux ARM64
+#    - Sets CMAKE_FIND_ROOT_PATH for target environment
+#
+# Verification:
+# [x] Files created successfully
+# [x] Local build still works (cmake --build build --parallel)
+# [ ] ARM64 CI build - will be verified after push
+#
+# Next Steps:
+# 1. Commit changes to task_931 branch
+# 2. Push to trigger new CI checks
+# 3. Monitor CI results for ubuntu-24.04-arm
+# ====================================================================================================================
