@@ -12,6 +12,7 @@
 #include "packing.h"
 #include "pluginsparser.h"
 #include "Core/quasarapp.h"
+#include "deploycore.h"
 
 Deploy::Deploy() {
     _fileManager = new FileManager();
