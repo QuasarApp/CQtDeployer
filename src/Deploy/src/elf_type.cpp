@@ -7,7 +7,7 @@
 
 #include "elf_type.h"
 #include <QFileInfo>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 #include <LIEF/ELF.hpp>
 

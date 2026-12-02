@@ -8,7 +8,7 @@
 #include "deployconfig.h"
 #include "deploycore.h"
 #include "distromodule.h"
-#include <qaplatformutils.h>
+#include "Utils/qaplatformutils.h"
 
 DistroModule::DistroModule(const QString& key) {
     setKey(key);

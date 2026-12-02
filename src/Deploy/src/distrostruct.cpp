@@ -8,7 +8,7 @@
 
 #include "distrostruct.h"
 #include "pathutils.h"
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 QString DistroStruct::getLibOutDir(const QString &basePath) const {
     return toFullPath(getRelativePath(basePath) + libOutDir);

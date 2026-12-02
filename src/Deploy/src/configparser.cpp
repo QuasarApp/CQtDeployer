@@ -27,7 +27,7 @@
 #include <Distributions/dmg.h>
 #include <Distributions/qif.h>
 #include <Distributions/ziparhive.h>
-#include <qaplatformutils.h>
+#include "Utils/qaplatformutils.h"
 
 
 /**

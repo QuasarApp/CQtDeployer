@@ -9,7 +9,7 @@
 #include "deploycore.h"
 #include <QDebug>
 #include <QFileInfo>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 #include <LIEF/MachO.hpp>
 
