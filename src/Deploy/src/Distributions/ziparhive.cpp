@@ -1,6 +1,6 @@
 #include "ziparhive.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 #include <packagecontrol.h>
 #include <pathutils.h>
 #include <zipcompresser.h>

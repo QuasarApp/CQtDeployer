@@ -1839,7 +1839,7 @@ bool ConfigParser::checkSnapPermisions() {
     bool system = QuasarAppUtils::Params::isEndable("deploySystem") ||
             QuasarAppUtils::Params::isEndable("extraLibs");
 
-    if (system && !QuasarAppUtils::PlatformUtils::checkSystemBakupSnapInterface()) {
+    if (system && !QuasarAppUtils::PlatformUtils::checkSystemBackupSnapInterface()) {
 
         qCritical() << "You use a deploySystem or extraLibs options,"
                        " but not added permision system-backup for cqtdeployer."
