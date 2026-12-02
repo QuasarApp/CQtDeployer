@@ -7,7 +7,7 @@
 
 #include "debtest.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 
 #include <QCoreApplication>
 #include <QDateTime>

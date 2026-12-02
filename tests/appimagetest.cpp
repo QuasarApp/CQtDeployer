@@ -7,7 +7,7 @@
 
 #include "appimagetest.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
