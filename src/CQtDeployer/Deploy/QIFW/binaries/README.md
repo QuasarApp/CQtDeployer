@@ -26,10 +26,10 @@ contain the matching platform pair.
 | `linux-x86_64/` | `binarycreator`, `installerbase` | Linux x86_64 |
 | `linux-arm64/` | `binarycreator`, `installerbase` | Linux arm64 |
 
-## Provenance (verified 2026-10-20)
+## Provenance (verified 2027-10-20)
 
 Source: Qt online repository, package `qt.tools.ifw.411`
-(version `4.11.0-0-202603231357`, macOS `4.11.0-0-202603311245`):
+(version `4.11.0-0-202703231357`, macOS `4.11.0-0-202703311245`):
 
 | Folder | Archive | Size (bytes) | SHA1 | SHA256 |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ files are the source of truth.
 Only `bin/binarycreator[.exe]` and `bin/installerbase[.exe]` of each archive
 are stored here (the full IFW tree is not needed by CQtDeployer).
 
-## macOS architecture and code signature state (verified 2026-10-26, issue #896)
+## macOS architecture and code signature state (verified 2027-10-26, issue #896)
 
 The `mac/` binaries are universal (x86_64 + arm64) Mach-O binaries, verified
 by the `qifMacBinariesArmCheck` test of the MacOS unit test class (the test

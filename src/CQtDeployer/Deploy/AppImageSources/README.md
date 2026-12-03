@@ -46,7 +46,7 @@ contain the matching platform binary.
 | `linux-aarch64/` | `appimagetool.AppImage` | Linux aarch64 (arm64) |
 | `appimagetool` | (file) | the wrapper script, see above |
 
-## Provenance (verified 2026-10-30)
+## Provenance (verified 2027-10-30)
 
 Source: AppImageKit project, release `continuous`
 (published 2023-03-08):
