@@ -12,7 +12,7 @@
 #include "libinfo.h"
 
 #include <QString>
-#include <deploycore.h>
+#include "deploycore.h"
 
 
 /**

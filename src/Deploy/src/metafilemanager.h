@@ -9,7 +9,7 @@
 #define METAFILEMANAGER_H
 
 #include <QString>
-#include <deploycore.h>
+#include "deploycore.h"
 
 class FileManager;
 class DistroModule;

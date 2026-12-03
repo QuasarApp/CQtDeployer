@@ -10,7 +10,7 @@
 #include "filemanager.h"
 #include <QDebug>
 #include <QDir>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 #include "defines.h"
 #include "deployconfig.h"
 #include "deploycore.h"

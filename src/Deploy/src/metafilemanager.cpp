@@ -8,7 +8,7 @@
 #include "deploycore.h"
 #include "metafilemanager.h"
 
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 #include <QDir>
 #include <configparser.h>
 #include "filemanager.h"

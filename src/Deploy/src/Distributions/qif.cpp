@@ -5,7 +5,7 @@
 #include <QDebug>
 #include <QDateTime>
 #include <QProcess>
-#include <deploycore.h>
+#include "deploycore.h"
 #include <packagecontrol.h>
 #include <pathutils.h>
 

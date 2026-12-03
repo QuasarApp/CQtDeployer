@@ -17,7 +17,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 #include <qaglobalutils.h>
 #include <cassert>
 
