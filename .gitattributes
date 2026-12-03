@@ -1,0 +1,3 @@
+submodules/*	filter=git-submodule
+submodules/*	smudge=true
+submodules/*	clean=true
