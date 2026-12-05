@@ -14,9 +14,13 @@
 #include <QFileInfo>
 #include <QLibraryInfo>
 #include <QProcess>
+#include <QCommandLineParser>
+#include <QCommandLineOption>
+#include <QTextStream>
+#include <QVector>
 #include <configparser.h>
 #include <iostream>
-#include <qaplatformutils.h>
+#include "Utils/qaplatformutils.h"
 
 #include <LIEF/MachO.hpp>
 
@@ -441,8 +445,13 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
                         }});
     help.insert(group, {QuasarAppUtils::OptionData{
                             {"h", "help"}, "",
-                            "Show all help or help of the selected options."
-                            " You can add any another option to a command line for show help about using options"
+                            "Shows all help. The help page is printed according "
+                            "to the rules of the QCommandLineParser class: the "
+                            "options list of the help page is the options table "
+                            "of the tool, the boolean options (the bare tokens "
+                            "of the command line) are shown without values and "
+                            "the other options are shown with their value "
+                            "placeholders."
                         }});
     help.insert(group, {QuasarAppUtils::OptionData{
                             {"qtifw","-qtifw"}, "",
@@ -621,7 +630,7 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
                             "Sets install target directory for installers (by default it is /home path)"
                         }});
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-runScript"}, "{list,parems}",
+                            {"-runScript"}, "{list,params}",
                             "forces cqtdeployer swap default run script to new from the arguments of option."
                             " This option copy all content from input file and insert all code into runScript.sh or .bat",
                             "cqtdeployer -runScript \"myTargetMame;path/to/my/myCustomLaunchScript.sh,myTargetSecondMame;path/to/my/mySecondCustomLaunchScript.sh\""
@@ -784,7 +793,7 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
                             "Sets a custom path to the configure file of the qt ifw installer. By default it is qif/config/config.xml. Note This path sets releative target folder (sets by TargetDir option)."
                         }});
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifPackages"}, "{path/to/packagesFodoler}",
+                            {"-qifPackages"}, "{path/to/packagesFolder}",
                             "Sets a custom path to the packages directories. By default it is qif/packages. Note This path sets releative target folder (sets by TargetDir option)."
                         }});
     help.insert(group, {QuasarAppUtils::OptionData{
@@ -823,7 +832,7 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
     group = "Part 7 Deb package options";
 
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-debOut"}, "{package;nameOfOutputDebFile,nameOfOutputDebFile}",
+                            {"-debOut"}, "{package;name}",
                             "Sets name of the output debian file. This option can be work with multiple packages"
                         }});
 
@@ -836,21 +845,21 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
     group = "Part 8 zip package options";
 
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-zipOut"}, "{package;nameOfOutputZipFile,nameOfOutputZipFile}",
+                            {"-zipOut"}, "{package;name}",
                             "Sets name of the output zip arrhive. This option can be work with multiple packages"
                         }});
 
     group = "Part 9 AppImage package options";
 
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-appimageOut"}, "{package;nameOfOutputAppImageFile,nameOfOutputAppImageFile}",
+                            {"-appimageOut"}, "{package;name}",
                             "Sets name of the output AppImage file. This option can be work with multiple packages"
                         }});
 
     group = "Part 10 DMG package options";
 
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-dmgOut"}, "{package;nameOfOutputDmgFile,nameOfOutputDmgFile}",
+                            {"-dmgOut"}, "{package;name}",
                             "Sets name of the output DMG file. This option can be work with multiple packages"
                         }});
 
@@ -859,34 +868,78 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
 
 void DeployCore::help() {
 
-    auto localHelp = QuasarAppUtils::Params::getHelpOfInputOptions();
+    // The help page is printed strictly according to the QCommandLineParser
+    // rules (the review of the issue #931): the available options and the
+    // help text are generated from the options list - the same OptionData
+    // table (DeployCore::avilableOptions()) that the
+    // QuasarAppUtils::Params::parseParams method uses for the command line
+    // parsing - so the help page always matches the real command line
+    // behavior. The boolean options (the options with the empty arguments)
+    // are registered without the value name: according to the rules of the
+    // QCommandLineParser the option with the empty value name takes no
+    // value, and the boolean options of the CQtDeployer command line are
+    // used as the bare (the positional) tokens. The other options take a
+    // value and the arguments field of the OptionData is the value
+    // placeholder of the option.
+    QCommandLineParser parser;
+    // The Usage line of the help text is generated from the executable name
+    // of the QCoreApplication arguments: the QCoreApplication instance of the
+    // tool is created in the main function (issue #931).
+    parser.setApplicationDescription(QString(
+            "CQtDeployer version: %1\n"
+            "Support for you: If you have any questions or problems with "
+            "cqtdeployer you can write to us about the problem on the GitHub "
+            "page: https://github.com/QuasarApp/CQtDeployer/issues\n"
+            "Support for us: If you liked cqtdeployer, then you can join any "
+            "patreon plan of your choice for support us: "
+            "https://www.patreon.com/QuasarApp").arg(getAppVersion()));
 
-    if(!localHelp.isEmpty()) {
-        QuasarAppUtils::Help::print(localHelp);
-        return;
+    // The options list of the QCommandLineParser: the QCommandLineOption
+    // objects that are generated from the options table. The first
+    // definition of an option name wins, as in the parseParams method of the
+    // Params class.
+    QVector<QCommandLineOption> optionList;
+    QSet<QString> addedNames;
+    const QuasarAppUtils::OptionsDataList options =
+            QuasarAppUtils::Params::availableArguments().unite(avilableOptions());
+    for (const auto &optionData : std::as_const(options)) {
+        if (!optionData.isValid())
+            continue;
+
+        QStringList names;
+        for (const QString &rawName : std::as_const(optionData.names())) {
+            const QString name = rawName.startsWith(QLatin1Char('-'))
+                                     ? rawName.mid(1)
+                                     : rawName;
+            if (name.isEmpty() || addedNames.contains(name) || names.contains(name))
+                continue; // the first definition of the name wins and the
+                          // dashed and the bare forms of the name are the
+                          // same option for the QCommandLineParser
+            names.append(name);
+        }
+
+        if (names.isEmpty())
+            continue;
+
+        // The value placeholder of the option: the arguments field of the
+        // OptionData. The empty value name registers the option as the
+        // boolean option (the option takes no value).
+        QString valueName = optionData.arguments();
+        if (valueName.startsWith(QLatin1Char('(')) && valueName.endsWith(QLatin1Char(')')))
+            valueName = valueName.mid(1, valueName.size() - 2);
+
+        const QCommandLineOption option(names, optionData.description(),
+                                        valueName.trimmed());
+        if (parser.addOption(option))
+            optionList.append(option);
+
+        for (const QString &name : std::as_const(names))
+            addedNames.insert(name);
     }
 
-    // help extra data;
-    QuasarAppUtils::Help::Charters help = {
-        {
-            "Part 0 General", {
-                {"CQtDeployer version", getAppVersion()},
-                {"Usage", "cqtdeployer <-bin [params]> [options]"},
-            }
-        },
-        {
-            "Support", {
-                {"Support for you", "If you have any questions or problems with cqtdeployer you can write to us about the problem on the GitHub page: https://github.com/QuasarApp/CQtDeployer/issues"},
-                {"Support for us", "If you liked cqtdeployer, then you can join any patreon plan of your choice for support us: https://www.patreon.com/QuasarApp"},
-            }
-        }
-    };
-
-    help += QuasarAppUtils::Params::getHelp();
-
-    QuasarAppUtils::Help::print(help);
-
-    return;
+    QTextStream out(stdout);
+    out << parser.helpText();
+    out.flush();
 }
 
 QStringList DeployCore::extractTranslation(const QSet<QString> &libs) {

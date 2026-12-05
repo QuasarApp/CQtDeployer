@@ -11,7 +11,7 @@
 #include <QFileInfo>
 #include <QSet>
 #include <QVector>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 #include <LIEF/PE.hpp>
 

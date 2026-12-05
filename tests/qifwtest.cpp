@@ -7,7 +7,7 @@
 
 #include "qifwtest.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -288,7 +288,7 @@ void QifwTest::optionTableCheck() {
     if (qtifwOption != nullptr) {
         QCOMPARE(qtifwOption->names(),
                  (QStringList() << "qtifw" << "-qtifw"));
-        QVERIFY(!qtifwOption->isDepricated());
+        QVERIFY(!qtifwOption->isDeprecated());
         QVERIFY(qtifwOption->example().contains("qtifw"));
     }
 
@@ -299,8 +299,8 @@ void QifwTest::optionTableCheck() {
              "The deprecated qif alias is not registered in the options table");
     if (qifOption != nullptr) {
         QCOMPARE(qifOption->names(), (QStringList() << "qif" << "-qif"));
-        QVERIFY(qifOption->isDepricated());
-        QVERIFY(qifOption->depricatedMsg().contains("qtifw"));
+        QVERIFY(qifOption->isDeprecated());
+        QVERIFY(qifOption->deprecatedMsg().contains("qtifw"));
     }
 
     // The code signing identity option is registered under the qifSign
@@ -312,7 +312,7 @@ void QifwTest::optionTableCheck() {
     if (qifSignOption != nullptr) {
         QCOMPARE(qifSignOption->names(),
                  (QStringList() << "qifSign" << "-qifSign"));
-        QVERIFY(!qifSignOption->isDepricated());
+        QVERIFY(!qifSignOption->isDeprecated());
         QVERIFY(qifSignOption->description().contains("macOS", Qt::CaseInsensitive));
         QVERIFY(qifSignOption->example().contains("qifSign"));
     }
@@ -324,7 +324,7 @@ void QifwTest::optionTableCheck() {
              "The -license option is not registered in the options table");
     if (licenseOption != nullptr) {
         QCOMPARE(licenseOption->names(), (QStringList() << "-license"));
-        QVERIFY(!licenseOption->isDepricated());
+        QVERIFY(!licenseOption->isDeprecated());
         QVERIFY(licenseOption->description().contains("installer", Qt::CaseInsensitive));
         QVERIFY(licenseOption->description().contains("deb", Qt::CaseInsensitive));
         QVERIFY(licenseOption->example().contains("license"));

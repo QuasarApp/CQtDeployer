@@ -1,11 +1,11 @@
 #include "ziparhive.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 #include <packagecontrol.h>
 #include <pathutils.h>
 #include <zipcompresser.h>
 #include "deployconfig.h"
-#include "quasarapp.h"
+#include "Core/quasarapp.h"
 
 
 ZipArhive::ZipArhive(FileManager *fileManager)
