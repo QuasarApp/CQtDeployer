@@ -1744,11 +1744,9 @@ QList<iDistribution *> ConfigParser::getDistribution() {
 #endif
     }
 
-    // The 'qif' option was renamed to 'qtifw' (issue #738). The old name is
-    // still accepted for backward compatibility; it is marked as deprecated
-    // in the help (see DeployCore::avilableOptions()).
-    if (QuasarAppUtils::Params::isEndable("qtifw") ||
-        QuasarAppUtils::Params::isEndable("qif")) {
+    // The 'qif' option was renamed to 'qtifw' (issue #738) and the old name
+    // is not supported anymore (the deprecated options support is dropped).
+    if (QuasarAppUtils::Params::isEndable("qtifw")) {
         auto qif = new QIF(_fileManager);
         if (qif->isAvailable()) {
             distros.push_back(qif);

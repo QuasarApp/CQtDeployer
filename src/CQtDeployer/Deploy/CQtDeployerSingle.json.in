@@ -22,7 +22,7 @@
     "recursiveDepth": "10",
     "deploySystem": false,
     "deb": true,
-    "qif": false,
+    "qtifw": false,
     "zip": true,
     "dmg": true,
     "appimage": true,

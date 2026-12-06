@@ -460,15 +460,6 @@ QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
                             "Examples: cqtdeployer -qtifw path/to/myCustom/qifw."
                         }});
     help.insert(group, {QuasarAppUtils::OptionData{
-                            {"qif","-qif"}, "",
-                            "Create the QIF installer for deployment programm"
-                            " (DEPRECATED, use the qtifw option).",
-                            "",
-                            "The 'qif' option has been renamed to 'qtifw'. "
-                            "Please use the 'qtifw' option instead. "
-                            "The 'qif' option will be removed in a future release."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
                             {"qifFromSystem"}, "",
                             "force use system binarycreator tool of qif from path or qt"
                         }});

@@ -292,16 +292,11 @@ void QifwTest::optionTableCheck() {
         QVERIFY(qtifwOption->example().contains("qtifw"));
     }
 
-    // The old name is kept as a deprecated alias: it is still registered
-    // and marked as deprecated with the message that points to the new
-    // name (issue #738).
-    QVERIFY2(qifOption != nullptr,
-             "The deprecated qif alias is not registered in the options table");
-    if (qifOption != nullptr) {
-        QCOMPARE(qifOption->names(), (QStringList() << "qif" << "-qif"));
-        QVERIFY(qifOption->isDeprecated());
-        QVERIFY(qifOption->deprecatedMsg().contains("qtifw"));
-    }
+    // The old 'qif' name is not supported anymore: the deprecated options
+    // support is dropped (issue #931, the review of PR #936), so the 'qif'
+    // and '-qif' names must not be registered in the options table.
+    QVERIFY2(qifOption == nullptr,
+             "The dropped qif alias is still registered in the options table");
 
     // The code signing identity option is registered under the qifSign
     // and the -qifSign names in the Qt Installer Framework options
@@ -354,37 +349,6 @@ void QifwTest::qtifwInstallerCheck() {
                         + artifactListing()
                         + "]. The cqtdeployer output (the full output is stored in "
                           "test_report.txt.qtifw):\n" + output));
-}
-
-void QifwTest::qifDeprecatedAliasCheck() {
-    // The legacy "qif" name keeps working on every platform, including
-    // the macOS hosts (issue #738), but it prints the deprecation warning
-    // that points to the new qtifw option.
-    if (_deployerExe.isEmpty()) {
-        QSKIP("The cqtdeployer executable of the build tree is not found, the qif alias test cannot run");
-    }
-
-    int exitCode = -1;
-    QString output;
-    runDeployer({"qif"}, QStringLiteral("qif"), &exitCode, &output);
-    QCOMPARE(exitCode, 0);
-
-    const QFileInfo installer = installerInfo();
-    QVERIFY2(waitForInstaller(5 * 60 * 1000),
-             qPrintable("The qif (deprecated alias) installer is not created (the wait "
-                        "timed out). The dist dir content: [" + distDirListing()
-                        + "]. The installer artifact (" + installer.filePath() + ") content: ["
-                        + artifactListing()
-                        + "]. The cqtdeployer output (the full output is stored in "
-                          "test_report.txt.qif):\n" + output));
-
-    QVERIFY2(output.contains("deprecated"),
-             qPrintable("The deprecation warning is not printed. The cqtdeployer output "
-                        "(the full output is stored in test_report.txt.qif):\n" + output));
-    QVERIFY2(output.contains("renamed to 'qtifw'"),
-             qPrintable("The deprecation warning does not point to the qtifw option. "
-                        "The cqtdeployer output (the full output is stored in "
-                          "test_report.txt.qif):\n" + output));
 }
 
 void QifwTest::dmgOptionNotQifCheck() {

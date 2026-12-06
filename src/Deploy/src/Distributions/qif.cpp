@@ -210,9 +210,8 @@ bool QIF::deployTemplate(PackageControl &pkg) {
     }
 
     // The 'qif' option was renamed to 'qtifw' (issue #738); the old name is
-    // still accepted for backward compatibility.
-    auto customTemplate = QuasarAppUtils::Params::getArg(
-        "qtifw", QuasarAppUtils::Params::getArg("qif", ""));
+    // not supported anymore (the deprecated options support is dropped).
+    auto customTemplate = QuasarAppUtils::Params::getArg("qtifw", "");
     const DeployConfig *cfg = DeployCore::_config;
 
     QStringList sufixes = {

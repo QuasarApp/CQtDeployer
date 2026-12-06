@@ -62,7 +62,6 @@ cqtdeployer -option1 value1 -option2 list, of, values ​​flag1 flag2 flag3
 |                             | Example: cqtdeployer qtifw" },                              |
 |                             | Starting with CQtDeployer 1.5 you can specify the path to your own installer template. |
 |                             | Examples: cqtdeployer -qtifw path/to/myCustom/qifw. More details can be found [here](QIF.md) |
-|   qif                       | DEPRECATED alias of the qtifw option (issue #738). The 'qif' option has been renamed to 'qtifw', please use the 'qtifw' option instead. The 'qif' option will be removed in a future release. |
 |   qifFromSystem             | Force the use of the system binarycreator tool of the Qt Installer Framework (from the PATH or from the Qt installation of the qmake) instead of the bundled QIF tools of the CQtDeployer package. |
 |   deb                       | Create the deb package for deployment programm"              |
 |                             | Example: cqtdeployer deb" },                              |

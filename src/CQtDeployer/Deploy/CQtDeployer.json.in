@@ -69,7 +69,7 @@
     "recursiveDepth": "10",
     "deploySystem": false,
     "deb": false,
-    "qif": "./QIFWTemplate",
+    "qtifw": "./QIFWTemplate",
     "qifOut": "@INSTALLER_FULL_NAME@",
     "zip": false,
     "ignoreEnv": [
