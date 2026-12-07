@@ -260,69 +260,73 @@ bool QifwTest::waitForInstaller(int timeoutMs, const char *base) {
 }
 
 void QifwTest::optionTableCheck() {
+    // The options table is the QCommandLineOption list of the DeployCore
+    // class (the updated QuasarAppLib Params API, issue #931).
     const auto options = DeployCore::avilableOptions();
 
-    const QuasarAppUtils::OptionData *qtifwOption = nullptr;
-    const QuasarAppUtils::OptionData *qifOption = nullptr;
-    const QuasarAppUtils::OptionData *qifSignOption = nullptr;
-    const QuasarAppUtils::OptionData *licenseOption = nullptr;
+    const QCommandLineOption *qtifwOption = nullptr;
+    bool qifRegistered = false;
+    const QCommandLineOption *qifSignOption = nullptr;
+    const QCommandLineOption *licenseOption = nullptr;
     for (const auto &option: options) {
-        if (option.names() == (QStringList() << "qtifw" << "-qtifw")) {
+        if (option.names() == (QStringList() << "qtifw")) {
             qtifwOption = &option;
         }
-        if (option.names() == (QStringList() << "qif" << "-qif")) {
-            qifOption = &option;
+        if (option.names().contains("qif") || option.names().contains("-qif")) {
+            qifRegistered = true;
         }
-        if (option.names() == (QStringList() << "qifSign" << "-qifSign")) {
+        if (option.names() == (QStringList() << "qifSign")) {
             qifSignOption = &option;
         }
-        if (option.names() == (QStringList() << "-license")) {
+        if (option.names() == (QStringList() << "license")) {
             licenseOption = &option;
         }
     }
 
-    // The renamed option is registered with the new name and is not
-    // deprecated (issue #738).
+    // The renamed option is registered with the new name (issue #738).
+    // The option takes the path to the custom installer template
+    // ("-qtifw path/to/template"), the bare 'qtifw' token is the
+    // positional argument of the command line.
     QVERIFY2(qtifwOption != nullptr,
              "The qtifw option is not registered in the options table");
     if (qtifwOption != nullptr) {
         QCOMPARE(qtifwOption->names(),
-                 (QStringList() << "qtifw" << "-qtifw"));
-        QVERIFY(!qtifwOption->isDeprecated());
-        QVERIFY(qtifwOption->example().contains("qtifw"));
+                 (QStringList() << "qtifw"));
+        QVERIFY(!qtifwOption->valueName().isEmpty());
+        QVERIFY(qtifwOption->description().contains("qtifw"));
     }
 
     // The old 'qif' name is not supported anymore: the deprecated options
     // support is dropped (issue #931, the review of PR #936), so the 'qif'
     // and '-qif' names must not be registered in the options table.
-    QVERIFY2(qifOption == nullptr,
+    QVERIFY2(!qifRegistered,
              "The dropped qif alias is still registered in the options table");
 
     // The code signing identity option is registered under the qifSign
-    // and the -qifSign names in the Qt Installer Framework options
-    // group: the single qifSign option without the value and the
-    // -qifSign option with the identity value (issue #865, #908).
+    // name in the Qt Installer Framework options group: the single qifSign
+    // option without the value and the -qifSign option with the identity
+    // value (issue #865, #908).
     QVERIFY2(qifSignOption != nullptr,
              "The qifSign option is not registered in the options table");
     if (qifSignOption != nullptr) {
         QCOMPARE(qifSignOption->names(),
-                 (QStringList() << "qifSign" << "-qifSign"));
-        QVERIFY(!qifSignOption->isDeprecated());
+                 (QStringList() << "qifSign"));
+        QVERIFY(!qifSignOption->valueName().isEmpty());
         QVERIFY(qifSignOption->description().contains("macOS", Qt::CaseInsensitive));
-        QVERIFY(qifSignOption->example().contains("qifSign"));
+        QVERIFY(qifSignOption->description().contains("qifSign"));
     }
 
-    // The license option is registered under the -license name in the
+    // The license option is registered under the license name in the
     // control of packages options group: the license file is inserted
     // into the installer and the deb packages (issue #456).
     QVERIFY2(licenseOption != nullptr,
-             "The -license option is not registered in the options table");
+             "The license option is not registered in the options table");
     if (licenseOption != nullptr) {
-        QCOMPARE(licenseOption->names(), (QStringList() << "-license"));
-        QVERIFY(!licenseOption->isDeprecated());
+        QCOMPARE(licenseOption->names(), (QStringList() << "license"));
+        QVERIFY(!licenseOption->valueName().isEmpty());
         QVERIFY(licenseOption->description().contains("installer", Qt::CaseInsensitive));
         QVERIFY(licenseOption->description().contains("deb", Qt::CaseInsensitive));
-        QVERIFY(licenseOption->example().contains("license"));
+        QVERIFY(licenseOption->description().contains("license", Qt::CaseInsensitive));
     }
 }
 

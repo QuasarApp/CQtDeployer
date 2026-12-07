@@ -152,19 +152,21 @@ QString DebTest::distDirListing() const {
 }
 
 void DebTest::optionTableCheck() {
+    // The options table is the QCommandLineOption list of the DeployCore
+    // class (the updated QuasarAppLib Params API, issue #931).
     const auto options = DeployCore::avilableOptions();
 
-    const QuasarAppUtils::OptionData *debOption = nullptr;
-    const QuasarAppUtils::OptionData *debOutOption = nullptr;
-    const QuasarAppUtils::OptionData *licenseOption = nullptr;
+    const QCommandLineOption *debOption = nullptr;
+    const QCommandLineOption *debOutOption = nullptr;
+    const QCommandLineOption *licenseOption = nullptr;
     for (const auto &option: options) {
-        if (option.names() == (QStringList() << "deb" << "-deb")) {
+        if (option.names() == (QStringList() << "deb")) {
             debOption = &option;
         }
-        if (option.names() == (QStringList() << "-debOut")) {
+        if (option.names() == (QStringList() << "debOut")) {
             debOutOption = &option;
         }
-        if (option.names() == (QStringList() << "-license")) {
+        if (option.names() == (QStringList() << "license")) {
             licenseOption = &option;
         }
     }
@@ -173,29 +175,30 @@ void DebTest::optionTableCheck() {
     QVERIFY2(debOption != nullptr,
              "The deb option is not registered in the options table");
     if (debOption != nullptr) {
-        QCOMPARE(debOption->names(), (QStringList() << "deb" << "-deb"));
-        QVERIFY(!debOption->isDeprecated());
+        QCOMPARE(debOption->names(), (QStringList() << "deb"));
+        // The deb option takes the path to the custom debian templates.
+        QVERIFY(!debOption->valueName().isEmpty());
     }
 
     // The debOut option is registered in the options table.
     QVERIFY2(debOutOption != nullptr,
-             "The -debOut option is not registered in the options table");
+             "The debOut option is not registered in the options table");
     if (debOutOption != nullptr) {
-        QCOMPARE(debOutOption->names(), (QStringList() << "-debOut"));
-        QVERIFY(!debOutOption->isDeprecated());
+        QCOMPARE(debOutOption->names(), (QStringList() << "debOut"));
+        QVERIFY(!debOutOption->valueName().isEmpty());
     }
 
     // The license option is registered in the options table: the license
     // file is inserted into the installer and the deb packages (issue
     // #456).
     QVERIFY2(licenseOption != nullptr,
-             "The -license option is not registered in the options table");
+             "The license option is not registered in the options table");
     if (licenseOption != nullptr) {
-        QCOMPARE(licenseOption->names(), (QStringList() << "-license"));
-        QVERIFY(!licenseOption->isDeprecated());
+        QCOMPARE(licenseOption->names(), (QStringList() << "license"));
+        QVERIFY(!licenseOption->valueName().isEmpty());
         QVERIFY(licenseOption->description().contains("deb", Qt::CaseInsensitive));
         QVERIFY(licenseOption->description().contains("copyright", Qt::CaseInsensitive));
-        QVERIFY(licenseOption->example().contains("license"));
+        QVERIFY(licenseOption->description().contains("license", Qt::CaseInsensitive));
     }
 }
 

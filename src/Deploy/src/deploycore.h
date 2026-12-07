@@ -331,7 +331,18 @@ public:
     static bool isGui(DeployCore::QtModule module);
     static RunMode getMode();
     static void help();
-    static QuasarAppUtils::OptionsDataList avilableOptions();
+
+    /**
+     * @brief avilableOptions This method returns the options table of the
+     *  tool: the list of the QCommandLineOption objects that describe all
+     *  the available options of the command line (the standard Qt
+     *  QCommandLineOption class, as in the QuasarAppUtils::Params::parseParams
+     *  method of the updated QuasarAppLib). The list is used for the command
+     *  line parsing and for the help page generation of the DeployCore::help
+     *  method.
+     * @return the options table of the tool.
+     */
+    static QList<QCommandLineOption> avilableOptions();
 
     static QStringList extractTranslation(const QSet<QString> &libs);
     static QString getAppVersion();
