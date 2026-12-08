@@ -15,7 +15,7 @@
 
 #include <deployconfig.h>
 #include <distromodule.h>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 iDistribution::~iDistribution() = default;
 

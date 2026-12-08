@@ -42,7 +42,7 @@
     "binOut": "bin",
     "recOut": "rec",
     "verbose": "1",
-    "qif": false,
+    "qtifw": false,
     "zip": false,
     "noCheckRPATH": false,
     "noCheckPATH": false,

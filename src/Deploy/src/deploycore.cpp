@@ -14,9 +14,15 @@
 #include <QFileInfo>
 #include <QLibraryInfo>
 #include <QProcess>
+#include <QCommandLineParser>
+#include <QCommandLineOption>
+#include <QTextStream>
+#include <QVector>
+#include <deque>
+#include <utility>
 #include <configparser.h>
 #include <iostream>
-#include <qaplatformutils.h>
+#include "Utils/qaplatformutils.h"
 
 #include <LIEF/MachO.hpp>
 
@@ -393,500 +399,483 @@ RunMode DeployCore::getMode() {
     return RunMode::Info;
 }
 
-QuasarAppUtils::OptionsDataList DeployCore::avilableOptions() {
-    QString group = "Part 1 Boolean options";
-    QuasarAppUtils::OptionsDataList help = {};
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"init"}, "",
-                            "will initialize cqtdeployer.json file (configuration file).",
-                            "'cqtdeployer init' - for initialize base package configuration. "
-                            "'cqtdeployer -init multi' - for initialize multi package configuration "
-                            "'cqtdeployer -init single' - for initialize singel package configuration"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"clear"}, "",
-                            "Deletes deployable files of the previous session."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"force-clear"}, "",
-                            "Deletes the destination directory before deployment."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noStrip"}, "",
-                            "Skips strip step"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noTranslations"}, "",
-                            "Skips the translations files. It doesn't work without qmake."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noOverwrite"}, "",
-                            "Prevents replacing existing files."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noCheckRPATH"}, "",
-                            "Disables automatic search of paths to qmake in executable files."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noCheckPATH"}, "",
-                            "Disables automatic search of paths to qmake in system PATH."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noRecursiveiIgnoreEnv"}, "",
-                            "Disables recursive ignore for ignoreEnv option."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"v", "version"}, "",
-                            "Shows compiled version"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"h", "help"}, "",
-                            "Show all help or help of the selected options."
-                            " You can add any another option to a command line for show help about using options"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"qtifw","-qtifw"}, "",
-                            "Create the QIF installer for deployment programm"
-                            " You can specify the path to your own installer template.",
-                            "Examples: cqtdeployer -qtifw path/to/myCustom/qifw."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"qif","-qif"}, "",
-                            "Create the QIF installer for deployment programm"
-                            " (DEPRECATED, use the qtifw option).",
-                            "",
-                            "The 'qif' option has been renamed to 'qtifw'. "
-                            "Please use the 'qtifw' option instead. "
-                            "The 'qif' option will be removed in a future release."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"qifFromSystem"}, "",
-                            "force use system binarycreator tool of qif from path or qt"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"zip"}, "",
-                            "Create the ZIP arhive for deployment programm"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"appimage"}, "",
-                            "Create the AppImage package for deployment programm (issue #898). "
-                            "The AppImage packages are created with the appimagetool, which is "
-                            "bundled within the CQtDeployer package (the AppImage folder next to "
-                            "the executable) or installed on the system (for example the appimage "
-                            "package of the Debian distributions). "
-                            "This option is available only on the Linux host platforms. "
-                            "For more info see documentation page "
-                            "https://quasarapp.github.io/CQtDeployer/md/AppImage/"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"deb", "-deb"}, "",
-                            "Create the deb package for deployment programm"
-                            " You can specify the path to your own debian template.",
-                            " cqtdeployer -deb path/to/myCustom/templates"
-                            " Where: the custom path should point to a folder with your packages templates, and template name should match with real package name."
-                            " For Exmaple: cqtdeployer -deb path/to/tempalates -name appnameOrPackageName "
-                            " path/to/tempalates/appnameOrPackageName/DEBIAN"
-                            " To get more information see documentation page "
-                            "https://quasarapp.ddns.net:3031/docs/QuasarApp/CQtDeployer/latest/md_md_2en_2DEB.html"
+QList<QCommandLineOption> DeployCore::avilableOptions() {
+    // The options table of the tool is the QCommandLineOption list: the
+    // updated QuasarAppLib submodule (issue #931) describes the available
+    // options with the standard Qt QCommandLineOption class (the
+    // QuasarAppUtils::OptionData class and the OptionsDataList type are
+    // removed from the library), so this method returns the
+    // QList<QCommandLineOption> that the QuasarAppUtils::Params::parseParams
+    // method takes for the command line parsing and that the DeployCore::help
+    // method uses for the help page generation.
+    //
+    // The makeOption helper builds one QCommandLineOption from the fields of
+    // the old OptionData: the leading dash of the option names is stripped
+    // (the QCommandLineOption names must not start with a dash and the
+    // Params class accepts the single dash form of the name as well), the
+    // example of the option is folded into the description (the
+    // QCommandLineOption class has no example field) and the arguments field
+    // of the OptionData is the value name of the option. An option with the
+    // empty value name is a boolean option (a flag of the QCommandLineParser):
+    // the boolean options of the CQtDeployer command line are used as the
+    // bare (the positional) tokens and the dashed form of the name works as
+    // the flag too.
+    auto makeOption = [](const QStringList &names,
+                         const QString &description,
+                         const QString &example,
+                         const QString &arguments) {
+        QStringList cleanNames;
+        for (const QString &rawName : names) {
+            const QString name = rawName.startsWith(QLatin1Char('-'))
+                                     ? rawName.mid(1)
+                                     : rawName;
+            if (!name.isEmpty() && !cleanNames.contains(name))
+                cleanNames.append(name);
+        }
 
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"dmg"}, "",
-                            "Create the DMG package for deployment programm (issue #899). "
-                            "The DMG packages are created with the hdiutil tool "
-                            "of the macOS system (the same way the deb backend "
-                            "uses the dpkg-deb tool of the Linux system). "
-                            "The DMG volume contains the deployed package (the "
-                            "ready-to-use application), the application icon, "
-                            "the README file with the name/description/version/"
-                            "publisher of the package and the Applications "
-                            "symbolic link of the standard drag-to-install UX. "
-                            "The name of the volume is the name of the package "
-                            "(the name option), the name of the output file is "
-                            "set by the dmgOut option. "
-                            "This option is available only on the macOS host "
-                            "platforms. "
-                            "For more info see documentation page "
-                            "https://quasarapp.github.io/CQtDeployer/md/DMG/"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"deploySystem"}, "",
-                            "Deploys all libraries."
-                            " Not recomendet because there may be conflicts with system libraries"
-                            " (on snap version you need to turn on permission)"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noQt"}, "",
-                            "Ignors the error of initialize of a qmake. Use only if your application does not use the qt framework."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"allowEmptyPackages"}, "",
-                            "Allows configure the empty packages."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"getDefaultTemplate"}, "",
-                            "Extracts defaults deb or qtifw templates."
-                            " All templates extract into targetDirectory."
-                            " For change target directory use the targetDir option.",
-                            "cqtdeployer -bin myExecutable getDefaultTemplate qtifw deb."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"noHashSum"}, "",
-                            "This option disable computation of a packages hash sum"
-                        }});
+        QString desc = description;
+        const QString trimmedExample = example.trimmed();
+        if (!trimmedExample.isEmpty())
+            desc += QLatin1Char(' ') + trimmedExample;
 
-    group = "Part 2 Deploy options";
+        QString valueName = arguments.trimmed();
+        if (valueName.startsWith(QLatin1Char('(')) && valueName.endsWith(QLatin1Char(')')))
+            valueName = valueName.mid(1, valueName.size() - 2);
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-bin"}, "{list,params}",
-                            "Files to deploy or folders that contain files to deploy.",
-                            "-bin ~/my/project/bin/,~/my/project/bin.exe,~/my/project/runtimeLinking/lib.dll."
-                            " For files: These files will be unconditional copied to the destination directory,"
-                            " regardless of their format or suffix."
-                            " For folders:"
-                            " CCQtDeployer will enter these folders and non-recursively copy all executable files to the destination directory."
-                            " Then, CQtDeployer will extract all dependencies of the copied files and search dependencies in system environments and libDir paths."
-                            "**Note**: If CQtDeployer can't find required file then"
-                            " CQtDeployer try find required file in the system PATH enviroment."
-                        }});
+        if (valueName.isEmpty())
+            return QCommandLineOption(cleanNames, desc);
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-binPrefix"}, "{prefixPath}",
-                            "Sets prefix path for bin option.",
-                            "-bin path/MyExecutable is some as -bin MyExecutable -binPrefix path"
-                        }});
+        return QCommandLineOption(cleanNames, desc, valueName);
+    };
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-confFile"}, "{params}",
-                            "The path to the json file with all deployment configurations. Using this file,"
-                            " you can add the necessary options, thereby simplifying the command invocation in the console."
-                            " However, the parameters in Kansol have a higher priority than in the file."
-                            " For more info about this flag see https://github.com/QuasarApp/CQtDeployer/wiki/DeployConfigFileEn"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qmlDir"}, "{params}",
-                            "Sets path to Qml data dir",
-                            "-qmlDir ~/my/project/qml"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qmake"}, "{params}",
-                            "Sets path to the qmake executable.",
-                            "-qmake ~/Qt/bin/qmake or -qmake ~/Qt/bin/qmake.exe"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qtRootDir"}, "{params}",
-                            "Sets the root path of the Qt installation. "
-                            "CQtDeployer will try to detect the qmake or qmake6 "
-                            "executable from this path and use it to parse the Qt "
-                            "module locations. If the qmake executable is not found "
-                            "the Qt paths are reconstructed from the root path.",
-                            "-qtRootDir ~/Qt/6.5.2/gcc_64 or "
-                            "-qtRootDir D:/Qt/6.5.2/mingw_64"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-ignore"}, "{list,params}",
-                            "Sets the list of libs to ignore.",
-                            "-ignore libicudata.so.56,libicudata2.so.56"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-ignoreEnv"}, "{list,params}",
-                            "Sets the list of the environment to ignore.",
-                            "-ignoreEnv /bad/dir,/my/bad/Dir"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-libDir"}, "{list,params}",
-                            "Sets additional paths for extra libs of an app.",
-                            "-libDir ~/myLib,~/newLibs"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-extraLibs"}, "{list,params}",
-                            "Sets the mask of the library name for forced copying.",
-                            "\"-extraLibs mySql\" - forces to copy all libraries whose names contain mySql to the project folder."
-                            " This option is case-insensitive on Windows and case-sensitive on other platforms."
-                            " This option will only search libraries in system environments similar to **deploySystem**."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-customScript"}, "{scriptCode}",
-                            "Insert extra code inTo All run script.",
-                            "",
-                            " This option will be removed into next release cqtdeployer."
-                            " Please use the runScript option"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-recursiveDepth"}, "{params}",
-                            "Sets the Depth of recursive search of libs and depth for ignoreEnv option (default 0)"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-installDirQIFW"}, "{params}",
-                            "Sets install target directory for installers (by default it is /home path)"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-runScript"}, "{list,parems}",
-                            "forces cqtdeployer swap default run script to new from the arguments of option."
-                            " This option copy all content from input file and insert all code into runScript.sh or .bat",
-                            "cqtdeployer -runScript \"myTargetMame;path/to/my/myCustomLaunchScript.sh,myTargetSecondMame;path/to/my/mySecondCustomLaunchScript.sh\""
-                        }});
+    QList<QCommandLineOption> options;
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-platform"}, "{platforms,list}",
-                            "Force deploy only one selected platforms. "
-                            "If this option is enabled then CQtDeployer will deploy only binaries of a selected platform. Supported values: "
-                            "[win_x86 win_x86_64 win_arm win_arm64 linux_x86 linux_x86_64 linux_ARM linux_ARM64]"
-                        }});
+    options.append(makeOption({"init"},
+                              "will initialize cqtdeployer.json file (configuration file).",
+                              "'cqtdeployer init' - for initialize base package configuration. "
+                              "'cqtdeployer -init multi' - for initialize multi package configuration "
+                              "'cqtdeployer -init single' - for initialize singel package configuration",
+                              "multi|single"));
+    options.append(makeOption({"clear"},
+                              "Deletes deployable files of the previous session.", "", ""));
+    options.append(makeOption({"force-clear"},
+                              "Deletes the destination directory before deployment.", "", ""));
+    options.append(makeOption({"noStrip"},
+                              "Skips strip step", "", ""));
+    options.append(makeOption({"noTranslations"},
+                              "Skips the translations files. It doesn't work without qmake.", "", ""));
+    options.append(makeOption({"noOverwrite"},
+                              "Prevents replacing existing files.", "", ""));
+    options.append(makeOption({"noCheckRPATH"},
+                              "Disables automatic search of paths to qmake in executable files.", "", ""));
+    options.append(makeOption({"noCheckPATH"},
+                              "Disables automatic search of paths to qmake in system PATH.", "", ""));
+    options.append(makeOption({"noRecursiveiIgnoreEnv"},
+                              "Disables recursive ignore for ignoreEnv option.", "", ""));
+    options.append(makeOption({"v", "version"},
+                              "Shows compiled version", "", ""));
+    options.append(makeOption({"h", "help"},
+                              "Shows all help. The help page is printed according "
+                              "to the rules of the QCommandLineParser class: the "
+                              "options list of the help page is the options table "
+                              "of the tool (the QCommandLineOption list), the "
+                              "boolean options (the bare tokens of the command "
+                              "line) are shown without values and the other "
+                              "options are shown with their value placeholders.",
+                              "", ""));
+    options.append(makeOption({"qtifw"},
+                              "Create the QIF installer for deployment programm"
+                              " You can specify the path to your own installer template.",
+                              "Examples: cqtdeployer -qtifw path/to/myCustom/qifw.",
+                              "path/to/template"));
+    options.append(makeOption({"qifFromSystem"},
+                              "force use system binarycreator tool of qif from path or qt", "", ""));
+    options.append(makeOption({"zip"},
+                              "Create the ZIP arhive for deployment programm", "", ""));
+    options.append(makeOption({"appimage"},
+                              "Create the AppImage package for deployment programm (issue #898). "
+                              "The AppImage packages are created with the appimagetool, which is "
+                              "bundled within the CQtDeployer package (the AppImage folder next to "
+                              "the executable) or installed on the system (for example the appimage "
+                              "package of the Debian distributions). "
+                              "This option is available only on the Linux host platforms. "
+                              "For more info see documentation page "
+                              "https://quasarapp.github.io/CQtDeployer/md/AppImage/",
+                              "", ""));
+    options.append(makeOption({"deb"},
+                              "Create the deb package for deployment programm"
+                              " You can specify the path to your own debian template.",
+                              " cqtdeployer -deb path/to/myCustom/templates"
+                              " Where: the custom path should point to a folder with your packages templates, and template name should match with real package name."
+                              " For Exmaple: cqtdeployer -deb path/to/tempalates -name appnameOrPackageName "
+                              " path/to/tempalates/appnameOrPackageName/DEBIAN"
+                              " To get more information see documentation page "
+                              "https://quasarapp.ddns.net:3031/docs/QuasarApp/CQtDeployer/latest/md_md_2en_2DEB.html",
+                              "path/to/templates"));
+    options.append(makeOption({"dmg"},
+                              "Create the DMG package for deployment programm (issue #899). "
+                              "The DMG packages are created with the hdiutil tool "
+                              "of the macOS system (the same way the deb backend "
+                              "uses the dpkg-deb tool of the Linux system). "
+                              "The DMG volume contains the deployed package (the "
+                              "ready-to-use application), the application icon, "
+                              "the README file with the name/description/version/"
+                              "publisher of the package and the Applications "
+                              "symbolic link of the standard drag-to-install UX. "
+                              "The name of the volume is the name of the package "
+                              "(the name option), the name of the output file is "
+                              "set by the dmgOut option. "
+                              "This option is available only on the macOS host "
+                              "platforms. "
+                              "For more info see documentation page "
+                              "https://quasarapp.github.io/CQtDeployer/md/DMG/",
+                              "", ""));
+    options.append(makeOption({"deploySystem"},
+                              "Deploys all libraries."
+                              " Not recomendet because there may be conflicts with system libraries"
+                              " (on snap version you need to turn on permission)", "", ""));
+    options.append(makeOption({"noQt"},
+                              "Ignors the error of initialize of a qmake. Use only if your application does not use the qt framework.", "", ""));
+    options.append(makeOption({"allowEmptyPackages"},
+                              "Allows configure the empty packages.", "", ""));
+    options.append(makeOption({"getDefaultTemplate"},
+                              "Extracts defaults deb or qtifw templates."
+                              " All templates extract into targetDirectory."
+                              " For change target directory use the targetDir option.",
+                              "cqtdeployer -bin myExecutable getDefaultTemplate qtifw deb.", ""));
+    options.append(makeOption({"noHashSum"},
+                              "This option disable computation of a packages hash sum", "", ""));
 
+    options.append(makeOption({"bin"},
+                              "Files to deploy or folders that contain files to deploy.",
+                              "-bin ~/my/project/bin/,~/my/project/bin.exe,~/my/project/runtimeLinking/lib.dll."
+                              " For files: These files will be unconditional copied to the destination directory,"
+                              " regardless of their format or suffix."
+                              " For folders:"
+                              " CCQtDeployer will enter these folders and non-recursively copy all executable files to the destination directory."
+                              " Then, CQtDeployer will extract all dependencies of the copied files and search dependencies in system environments and libDir paths."
+                              "**Note**: If CQtDeployer can't find required file then"
+                              " CQtDeployer try find required file in the system PATH enviroment.",
+                              "{list,params}"));
 
-    group = "Part 3 Control of packages options";
+    options.append(makeOption({"binPrefix"},
+                              "Sets prefix path for bin option.",
+                              "-bin path/MyExecutable is some as -bin MyExecutable -binPrefix path",
+                              "{prefixPath}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-targetPackage"}, "{package;tar1,package;tar2}",
-                            "Creates a new package and adds 'tar1 and tar2' to it. "
-                            "If you want configure the package that do not have any targets use the allowEmptyPackages option."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qmlOut"}, "{package;path,path}",
-                            "Sets path to qml out directory"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-libOut"}, "{package;path,path}",
-                            "Sets path to libraries out directory"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-trOut"}, "{package;path,path}",
-                            "Sets path to Sets path to translations out directory"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-pluginOut"}, "{package;path,path}",
-                            "Sets path to plugins out directory"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-binOut"}, "{package;path,path}",
-                            "Sets path to binary out directory"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-recOut"}, "{package;path,path}",
-                            "Sets path to recurses out directory"
-                        }});
+    options.append(makeOption({"confFile"},
+                              "The path to the json file with all deployment configurations. Using this file,"
+                              " you can add the necessary options, thereby simplifying the command invocation in the console."
+                              " However, the parameters in Kansol have a higher priority than in the file."
+                              " For more info about this flag see https://github.com/QuasarApp/CQtDeployer/wiki/DeployConfigFileEn",
+                              "", "{params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-extraDataOut"}, "{package;path,path}",
-                            "Sets path to extra data files out directory. By Default it is root dir of the distribution."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-name"}, "{package;val,val}",
-                            "Sets name for a package."
-                            "If this if you do not specify a package, the value will be assigned to the default package ("")"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-description"}, "{package;val,val}",
-                            "Sets description for a package"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-deployVersion"}, "{package;val,val}",
-                            "Sets version for a package"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-releaseDate"}, "{package;val,val}",
-                            "Sets release date for a package"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-publisher"}, "{package;val,val}",
-                            "Sets publisher for a package"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-homePage"}, "{package;val,val}",
-                            "Sets the home page url for a package"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-prefix"}, "{package;val,val}",
-                            "Sets the prefix for the package relatively a target directory "
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-extraData"}, "{package;val,val}",
-                            "Adds the extra files or directories like a target. The selected directory will be copy to the extraDataOut location with save own structure."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-tr"}, "{package;val,val}",
-                            "Adds qm files into the translations folder."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-license"}, "{path/to/licenseFile}",
-                            "Sets the license file that is inserted into the installer and the deb packages (issue #456). "
-                            "The Qt Installer Framework installer (the qtifw option) shows the license as an agreement "
-                            "before the installation: the file is copied into the meta directory of the package of the "
-                            "installer template and the Licenses element is added to the package.xml of the package. "
-                            "The deb packages get the license into the usr/share/doc/<package>/copyright file "
-                            "(the standard location of the license text of the Debian policy).",
-                            "cqtdeployer -bin myApp -license ./LICENSE.txt qtifw deb"
-                        }});
+    options.append(makeOption({"qmlDir"},
+                              "Sets path to Qml data dir",
+                              "-qmlDir ~/my/project/qml", "{params}"));
 
-    group = "Part 4 Control of target options";
+    options.append(makeOption({"qmake"},
+                              "Sets path to the qmake executable.",
+                              "-qmake ~/Qt/bin/qmake or -qmake ~/Qt/bin/qmake.exe", "{params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-icon"}, "{target;val,val}",
-                            "Sets path to icon for a targets"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-disableRunScript"}, "{target;val,val}",
-                            "Disables a generation of run script for selected targets"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-disableShortCut"}, "{target;val,val}",
-                            "Disables a generation of shortcut for selected targets"
-                        }});
+    options.append(makeOption({"qtRootDir"},
+                              "Sets the root path of the Qt installation. "
+                              "CQtDeployer will try to detect the qmake or qmake6 "
+                              "executable from this path and use it to parse the Qt "
+                              "module locations. If the qmake executable is not found "
+                              "the Qt paths are reconstructed from the root path.",
+                              "-qtRootDir ~/Qt/6.5.2/gcc_64 or "
+                              "-qtRootDir D:/Qt/6.5.2/mingw_64", "{params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                           {"-extraDepends"}, "{target;val,val}",
-                           "Adds extra dependencies for target, if target is skipped then for rest of all targets",
-                           "Example -extraDepends libssl.so or -targetPackage packageName;myExecutable -extraDepends packageName;libssl.so"
-                       }});
+    options.append(makeOption({"ignore"},
+                              "Sets the list of libs to ignore.",
+                              "-ignore libicudata.so.56,libicudata2.so.56", "{list,params}"));
 
-    group = "Part 5 Plugins Control Options";
+    options.append(makeOption({"ignoreEnv"},
+                              "Sets the list of the environment to ignore.",
+                              "-ignoreEnv /bad/dir,/my/bad/Dir", "{list,params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-extraPlugin"}, "{package;val1;val2,SingeleVal}",
-                            "Sets an additional path to third-party application plug-in"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-enablePlugins"}, "{package;val1;val2,SingeleVa}",
-                            "Enables additional plugins for distribution."
-                            " By default disabled next plugins: " + PluginsParser::defaultForbidenPlugins().join(',') + " if you want enable"
-                            " it then use '-enablePlugins " + PluginsParser::defaultForbidenPlugins().join(',') + "' option"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-disablePlugins"}, "{package;val1;val2,SingeleVal}",
-                            "Disables plugins for distribution. "
-                            "You can disable any plugin of your Qt build, just see the yourQtFolder/plugins forlder for available plugins."
-                            " Example if you want disable qxcb plugin: -disablePlugins qxcb."
-                            " Note that the name of the plugin is indicated without its extension"
-                        }});
+    options.append(makeOption({"libDir"},
+                              "Sets additional paths for extra libs of an app.",
+                              "-libDir ~/myLib,~/newLibs", "{list,params}"));
 
-    group = "Part 6 QtInstallFramework options";
+    options.append(makeOption({"extraLibs"},
+                              "Sets the mask of the library name for forced copying.",
+                              "\"-extraLibs mySql\" - forces to copy all libraries whose names contain mySql to the project folder."
+                              " This option is case-insensitive on Windows and case-sensitive on other platforms."
+                              " This option will only search libraries in system environments similar to **deploySystem**.",
+                              "{list,params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifStyle"}, "{path/to/style.css}",
-                            "Sets the path to the CSS style file or sets the default style."
-                            " Available styles: quasar, quasarDark"
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifBanner"}, "{path/to/banner.png}",
-                            "Sets path to the banner png file."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifLogo"}, "{path/to/logo.png}",
-                            "Sets path to the logo png file."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifOut"}, "{nameOfOutputInstallerFile}",
-                            "Sets name of output qifw installer. Note: on Windows, the exe suffix will be added to the installer automatically."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifConfig"}, "{path/to/config.xml}",
-                            "Sets a custom path to the configure file of the qt ifw installer. By default it is qif/config/config.xml. Note This path sets releative target folder (sets by TargetDir option)."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifPackages"}, "{path/to/packagesFodoler}",
-                            "Sets a custom path to the packages directories. By default it is qif/packages. Note This path sets releative target folder (sets by TargetDir option)."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifResources"}, "{path/to/resources1.qrc,path/to/resources2.qrc}",
-                            "Sets a custom path to the resources files. By default this option is skipped. Note This path sets releative target folder (sets by TargetDir option)."
-                        }});
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"qifSign", "-qifSign"}, "{code-signing-identity}",
-                            "Sets the code signing identity of the Qt Installer Framework "
-                            "binarycreator (the -s option). Available only on the macOS hosts: "
-                            "the generated app bundle of the installer is signed with the "
-                            "specified identity (issue #865). The single qifSign option "
-                            "without the identity value creates the ad-hoc signature (no "
-                            "signing certificate required, issue #908).",
-                            "cqtdeployer -bin myApp qtifw -qifSign 'Developer ID Application: "
-                            "QuasarApp (ABC1234)'"
-                        }});
+    options.append(makeOption({"customScript"},
+                              "Insert extra code inTo All run script."
+                              " This option will be removed into next release cqtdeployer."
+                              " Please use the runScript option",
+                              "", "{scriptCode}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-targetDir"}, "{params}",
-                            "Sets target directory(by default it is the path to the first deployable file)"
-                        }});
+    options.append(makeOption({"recursiveDepth"},
+                              "Sets the Depth of recursive search of libs and depth for ignoreEnv option (default 0)",
+                              "", "{params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-qifArchiveFormat"}, "[7z|zip|tar|tar.gz|tar.bz2|tar.xz]",
-                            "Sets the format used when packaging new component data archives."
-                            " If you omit this option, the 7z format will be used as a default. "
-                        }});
+    options.append(makeOption({"installDirQIFW"},
+                              "Sets install target directory for installers (by default it is /home path)",
+                              "", "{params}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-binarycreator"}, "{binarycreator command}",
-                            "Sets new binarycreator command.",
-                            "cqtdeployer -bin my.exe qifw -binarycreator 'wine path/to/binarycreator.exe'"
-                        }});
+    options.append(makeOption({"runScript"},
+                              "forces cqtdeployer swap default run script to new from the arguments of option."
+                              " This option copy all content from input file and insert all code into runScript.sh or .bat",
+                              "cqtdeployer -runScript \"myTargetMame;path/to/my/myCustomLaunchScript.sh,myTargetSecondMame;path/to/my/mySecondCustomLaunchScript.sh\"",
+                              "{list,params}"));
 
-    group = "Part 7 Deb package options";
+    options.append(makeOption({"platform"},
+                              "Force deploy only one selected platforms. "
+                              "If this option is enabled then CQtDeployer will deploy only binaries of a selected platform. Supported values: "
+                              "[win_x86 win_x86_64 win_arm win_arm64 linux_x86 linux_x86_64 linux_ARM linux_ARM64]",
+                              "", "{platforms,list}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-debOut"}, "{package;nameOfOutputDebFile,nameOfOutputDebFile}",
-                            "Sets name of the output debian file. This option can be work with multiple packages"
-                        }});
+    options.append(makeOption({"targetPackage"},
+                              "Creates a new package and adds 'tar1 and tar2' to it. "
+                              "If you want configure the package that do not have any targets use the allowEmptyPackages option.",
+                              "", "{package;tar1,package;tar2}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-installDirDeb"}, "{params}",
-                            "Sets install target directory fordebian package (by default it is /opt path)"
-                        }});
+    options.append(makeOption({"qmlOut"},
+                              "Sets path to qml out directory", "", "{package;path,path}"));
 
+    options.append(makeOption({"libOut"},
+                              "Sets path to libraries out directory", "", "{package;path,path}"));
 
-    group = "Part 8 zip package options";
+    options.append(makeOption({"trOut"},
+                              "Sets path to Sets path to translations out directory", "", "{package;path,path}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-zipOut"}, "{package;nameOfOutputZipFile,nameOfOutputZipFile}",
-                            "Sets name of the output zip arrhive. This option can be work with multiple packages"
-                        }});
+    options.append(makeOption({"pluginOut"},
+                              "Sets path to plugins out directory", "", "{package;path,path}"));
 
-    group = "Part 9 AppImage package options";
+    options.append(makeOption({"binOut"},
+                              "Sets path to binary out directory", "", "{package;path,path}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-appimageOut"}, "{package;nameOfOutputAppImageFile,nameOfOutputAppImageFile}",
-                            "Sets name of the output AppImage file. This option can be work with multiple packages"
-                        }});
+    options.append(makeOption({"recOut"},
+                              "Sets path to recurses out directory", "", "{package;path,path}"));
 
-    group = "Part 10 DMG package options";
+    options.append(makeOption({"extraDataOut"},
+                              "Sets path to extra data files out directory. By Default it is root dir of the distribution.",
+                              "", "{package;path,path}"));
 
-    help.insert(group, {QuasarAppUtils::OptionData{
-                            {"-dmgOut"}, "{package;nameOfOutputDmgFile,nameOfOutputDmgFile}",
-                            "Sets name of the output DMG file. This option can be work with multiple packages"
-                        }});
+    options.append(makeOption({"name"},
+                              "Sets name for a package."
+                              "If this if you do not specify a package, the value will be assigned to the default package (\"\")",
+                              "", "{package;val,val}"));
 
-    return help;
+    options.append(makeOption({"description"},
+                              "Sets description for a package", "", "{package;val,val}"));
+
+    options.append(makeOption({"deployVersion"},
+                              "Sets version for a package", "", "{package;val,val}"));
+
+    options.append(makeOption({"releaseDate"},
+                              "Sets release date for a package", "", "{package;val,val}"));
+
+    options.append(makeOption({"publisher"},
+                              "Sets publisher for a package", "", "{package;val,val}"));
+
+    options.append(makeOption({"homePage"},
+                              "Sets the home page url for a package", "", "{package;val,val}"));
+
+    options.append(makeOption({"prefix"},
+                              "Sets the prefix for the package relatively a target directory ",
+                              "", "{package;val,val}"));
+
+    options.append(makeOption({"extraData"},
+                              "Adds the extra files or directories like a target. The selected directory will be copy to the extraDataOut location with save own structure.",
+                              "", "{package;val,val}"));
+
+    options.append(makeOption({"tr"},
+                              "Adds qm files into the translations folder.", "", "{package;val,val}"));
+
+    options.append(makeOption({"license"},
+                              "Sets the license file that is inserted into the installer and the deb packages (issue #456). "
+                              "The Qt Installer Framework installer (the qtifw option) shows the license as an agreement "
+                              "before the installation: the file is copied into the meta directory of the package of the "
+                              "installer template and the Licenses element is added to the package.xml of the package. "
+                              "The deb packages get the license into the usr/share/doc/<package>/copyright file "
+                              "(the standard location of the license text of the Debian policy).",
+                              "cqtdeployer -bin myApp -license ./LICENSE.txt qtifw deb",
+                              "{path/to/licenseFile}"));
+
+    options.append(makeOption({"icon"},
+                              "Sets path to icon for a targets", "", "{target;val,val}"));
+
+    options.append(makeOption({"disableRunScript"},
+                              "Disables a generation of run script for selected targets", "", "{target;val,val}"));
+
+    options.append(makeOption({"disableShortCut"},
+                              "Disables a generation of shortcut for selected targets", "", "{target;val,val}"));
+
+    options.append(makeOption({"extraDepends"},
+                              "Adds extra dependencies for target, if target is skipped then for rest of all targets",
+                              "Example -extraDepends libssl.so or -targetPackage packageName;myExecutable -extraDepends packageName;libssl.so",
+                              "{target;val,val}"));
+
+    options.append(makeOption({"extraPlugin"},
+                              "Sets an additional path to third-party application plug-in",
+                              "", "{package;val1;val2,SingeleVal}"));
+
+    options.append(makeOption({"enablePlugins"},
+                              "Enables additional plugins for distribution."
+                              " By default disabled next plugins: " + PluginsParser::defaultForbidenPlugins().join(',') + " if you want enable"
+                              " it then use '-enablePlugins " + PluginsParser::defaultForbidenPlugins().join(',') + "' option",
+                              "", "{package;val1;val2,SingeleVa}"));
+
+    options.append(makeOption({"disablePlugins"},
+                              "Disables plugins for distribution. "
+                              "You can disable any plugin of your Qt build, just see the yourQtFolder/plugins forlder for available plugins."
+                              " Example if you want disable qxcb plugin: -disablePlugins qxcb."
+                              " Note that the name of the plugin is indicated without its extension",
+                              "", "{package;val1;val2,SingeleVal}"));
+
+    options.append(makeOption({"qifStyle"},
+                              "Sets the path to the CSS style file or sets the default style."
+                              " Available styles: quasar, quasarDark",
+                              "", "{path/to/style.css}"));
+
+    options.append(makeOption({"qifBanner"},
+                              "Sets path to the banner png file.", "", "{path/to/banner.png}"));
+
+    options.append(makeOption({"qifLogo"},
+                              "Sets path to the logo png file.", "", "{path/to/logo.png}"));
+
+    options.append(makeOption({"qifOut"},
+                              "Sets name of output qifw installer. Note: on Windows, the exe suffix will be added to the installer automatically.",
+                              "", "{nameOfOutputInstallerFile}"));
+
+    options.append(makeOption({"qifConfig"},
+                              "Sets a custom path to the configure file of the qt ifw installer. By default it is qif/config/config.xml. Note This path sets releative target folder (sets by TargetDir option).",
+                              "", "{path/to/config.xml}"));
+
+    options.append(makeOption({"qifPackages"},
+                              "Sets a custom path to the packages directories. By default it is qif/packages. Note This path sets releative target folder (sets by TargetDir option).",
+                              "", "{path/to/packagesFolder}"));
+
+    options.append(makeOption({"qifResources"},
+                              "Sets a custom path to the resources files. By default this option is skipped. Note This path sets releative target folder (sets by TargetDir option).",
+                              "", "{path/to/resources1.qrc,path/to/resources2.qrc}"));
+
+    options.append(makeOption({"qifSign"},
+                              "Sets the code signing identity of the Qt Installer Framework "
+                              "binarycreator (the -s option). Available only on the macOS hosts: "
+                              "the generated app bundle of the installer is signed with the "
+                              "specified identity (issue #865). The single qifSign option "
+                              "without the identity value creates the ad-hoc signature (no "
+                              "signing certificate required, issue #908).",
+                              "cqtdeployer -bin myApp qtifw -qifSign 'Developer ID Application: "
+                              "QuasarApp (ABC1234)'",
+                              "{code-signing-identity}"));
+
+    options.append(makeOption({"targetDir"},
+                              "Sets target directory(by default it is the path to the first deployable file)",
+                              "", "{params}"));
+
+    options.append(makeOption({"qifArchiveFormat"},
+                              "Sets the format used when packaging new component data archives."
+                              " If you omit this option, the 7z format will be used as a default. ",
+                              "", "[7z|zip|tar|tar.gz|tar.bz2|tar.xz]"));
+
+    options.append(makeOption({"binarycreator"},
+                              "Sets new binarycreator command.",
+                              "cqtdeployer -bin my.exe qifw -binarycreator 'wine path/to/binarycreator.exe'",
+                              "{binarycreator command}"));
+
+    options.append(makeOption({"debOut"},
+                              "Sets name of the output debian file. This option can be work with multiple packages",
+                              "", "{package;name}"));
+
+    options.append(makeOption({"installDirDeb"},
+                              "Sets install target directory fordebian package (by default it is /opt path)",
+                              "", "{params}"));
+
+    options.append(makeOption({"zipOut"},
+                              "Sets name of the output zip arrhive. This option can be work with multiple packages",
+                              "", "{package;name}"));
+
+    options.append(makeOption({"appimageOut"},
+                              "Sets name of the output AppImage file. This option can be work with multiple packages",
+                              "", "{package;name}"));
+
+    options.append(makeOption({"dmgOut"},
+                              "Sets name of the output DMG file. This option can be work with multiple packages",
+                              "", "{package;name}"));
+
+    return options;
 }
 
 void DeployCore::help() {
 
-    auto localHelp = QuasarAppUtils::Params::getHelpOfInputOptions();
+    // The help page is printed strictly according to the QCommandLineParser
+    // rules (the review of the issue #931): the available options and the
+    // help text are generated from the options list - the same
+    // QCommandLineOption table (DeployCore::avilableOptions()) that the
+    // QuasarAppUtils::Params::parseParams method uses for the command line
+    // parsing, merged with the QuasarAppLib base options (the same way as
+    // in the parseParams method) - so the help page always matches the real
+    // command line behavior. The boolean options (the options with the empty
+    // value name) take no value: according to the rules of the
+    // QCommandLineParser they are flags, and the boolean options of the
+    // CQtDeployer command line are used as the bare (the positional) tokens.
+    // The other options take a value and the value name of the option is the
+    // placeholder of the value in the help page.
+    QCommandLineParser parser;
+    // The Usage line of the help text is generated from the executable name
+    // of the QCoreApplication arguments: the QCoreApplication instance of the
+    // tool is created in the main function (issue #931).
+    parser.setApplicationDescription(QString(
+            "CQtDeployer version: %1\n"
+            "Support for you: If you have any questions or problems with "
+            "cqtdeployer you can write to us about the problem on the GitHub "
+            "page: https://github.com/QuasarApp/CQtDeployer/issues\n"
+            "Support for us: If you liked cqtdeployer, then you can join any "
+            "patreon plan of your choice for support us: "
+            "https://www.patreon.com/QuasarApp").arg(getAppVersion()));
 
-    if(!localHelp.isEmpty()) {
-        QuasarAppUtils::Help::print(localHelp);
-        return;
+    // The options list of the QCommandLineParser: the QCommandLineOption
+    // objects of the options table merged with the QuasarAppLib base options
+    // (the same order as in the parseParams method of the Params class).
+    // The QCommandLineParser keeps the added options as pointers, so the
+    // option copies are stored in a local deque that stays alive while the
+    // parser is in use. The first definition of an option name wins, as in
+    // the parseParams method.
+    std::deque<QCommandLineOption> optionStorage;
+    QSet<QString> addedNames;
+    const QList<QCommandLineOption> options =
+            avilableOptions() + QuasarAppUtils::Params::availableArguments();
+    for (const QCommandLineOption &option : std::as_const(options)) {
+        // The QCommandLineOption::names method returns the names by value,
+        // so the list is stored in a local variable for the loop.
+        const QStringList optionNames = option.names();
+        QStringList names;
+        for (const QString &rawName : std::as_const(optionNames)) {
+            const QString name = rawName.startsWith(QLatin1Char('-'))
+                                     ? rawName.mid(1)
+                                     : rawName;
+            if (name.isEmpty() || addedNames.contains(name) || names.contains(name))
+                continue; // the first definition of the name wins
+            names.append(name);
+        }
+
+        if (names.isEmpty())
+            continue;
+
+        QCommandLineOption optionCopy(names, option.description(),
+                                      option.valueName());
+        if (!parser.addOption(optionCopy))
+            continue;
+
+        optionStorage.push_back(std::move(optionCopy));
+
+        for (const QString &name : std::as_const(names))
+            addedNames.insert(name);
     }
 
-    // help extra data;
-    QuasarAppUtils::Help::Charters help = {
-        {
-            "Part 0 General", {
-                {"CQtDeployer version", getAppVersion()},
-                {"Usage", "cqtdeployer <-bin [params]> [options]"},
-            }
-        },
-        {
-            "Support", {
-                {"Support for you", "If you have any questions or problems with cqtdeployer you can write to us about the problem on the GitHub page: https://github.com/QuasarApp/CQtDeployer/issues"},
-                {"Support for us", "If you liked cqtdeployer, then you can join any patreon plan of your choice for support us: https://www.patreon.com/QuasarApp"},
-            }
-        }
-    };
-
-    help += QuasarAppUtils::Params::getHelp();
-
-    QuasarAppUtils::Help::print(help);
-
-    return;
+    QTextStream out(stdout);
+    out << parser.helpText();
+    out.flush();
 }
 
 QStringList DeployCore::extractTranslation(const QSet<QString> &libs) {

@@ -16,10 +16,11 @@ class QFileInfo;
 /**
  * @brief The QifwTest class
  *
- * Unit tests of the "qtifw" option (the old "qif" name is kept as a
- * deprecated alias, issue #738): the option registration in the options
- * table of the DeployCore and the creation of the Qt Installer Framework
- * installer by the cqtdeployer of the current build tree.
+ * Unit tests of the "qtifw" option (the old "qif" name is not supported
+ * anymore, the deprecated options support is dropped, issue #931): the
+ * option registration in the options table of the DeployCore and the
+ * creation of the Qt Installer Framework installer by the cqtdeployer of
+ * the current build tree.
  *
  * The Qt Installer Framework tools are stored in the repository for every
  * supported platform (issue #867) and are staged next to the built
@@ -35,7 +36,6 @@ private slots:
 
     void optionTableCheck();
     void qtifwInstallerCheck();
-    void qifDeprecatedAliasCheck();
     void dmgOptionNotQifCheck();
     void noQtGeneralFileInstallerCheck();
     void qifSignIdentityCheck();

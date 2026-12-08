@@ -11,7 +11,8 @@
 #include <QFileInfo>
 #include <QList>
 #include <deploy.h>
-#include <qalogger.h>
+#include "Params/params.h"
+#include "Utils/qalogger.h"
 
 int main(int argc, char *argv[]) {
 
@@ -19,6 +20,10 @@ int main(int argc, char *argv[]) {
     QCoreApplication::setOrganizationDomain("https://github.com/QuasarApp");
     QCoreApplication::setApplicationName("CQtDeployer");
 
+    // The QCoreApplication instance is required for the help page of the
+    // tool: the Usage line of the QCommandLineParser help text is generated
+    // from the executable name of the QCoreApplication arguments (issue #931).
+    QCoreApplication coreApplication(argc, argv);
 
     if (!QuasarAppUtils::Params::parseParams(argc, argv, DeployCore::avilableOptions())) {
         qWarning() << "Wrong parameters. Please use the 'help' of 'h' option to show the help page.";

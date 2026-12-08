@@ -7,7 +7,7 @@
 
 #include "filemanagertest.h"
 #include "filemanager.h"
-#include "settings.h"
+#include "Settings/settings.h"
 
 bool FileManagerTest::createFile(const QString &path, const QString &content) const {
     QFile f(path);

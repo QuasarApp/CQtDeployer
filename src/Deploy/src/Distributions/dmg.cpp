@@ -1,10 +1,10 @@
 #include "dmg.h"
 
 #include <deployconfig.h>
-#include <deploycore.h>
+#include "deploycore.h"
 #include <packagecontrol.h>
 #include <pathutils.h>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 #include <QDir>
 #include <QFile>

@@ -7,7 +7,7 @@
 
 #include "ignorerule.h"
 #include <QDebug>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 bool IgnoreRule::checkOnlytext(const QString &lib) {
     for (const auto &ignore : std::as_const(_data)) {
