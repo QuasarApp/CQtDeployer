@@ -1615,7 +1615,7 @@ This update has many new futures, but the main emphasis is on creating packages.
 <li>noCheckRPATH - disables the automatic search for paths to qmake in executable files (Linux only).</li>
 <li>noCheckPATH - disables the automatic search for paths to qmake in the system environment.</li>
 <li>extractPlugins - forces to extract all plug-in dependencies.</li>
-<li>qif - creates an installer at the end of the deployment.</li>
+<li>qtifw - creates an installer at the end of the deployment.</li>
 <li>extraLibs - adds a template for an additional library, which should be included in the distribution.</li>
 <li>customScript - adds a custom script to the startup script of the application.</li>
 <li>-targetPackage [package; tar1, package; tar2] - used to form packages, denotes lists of target files for specific packages.</li>
@@ -1759,9 +1759,9 @@ The root of the program:</p>
 <p><img alt="image" src="https://user-images.githubusercontent.com/12465465/77245274-6363c600-6c2e-11ea-8729-7d494a073b66.png" /></p>
 <p>As you can see from the example, the application is fully assembled.</p>
 <h2 id="qt-installer-framework">Qt Installer Framework<a class="headerlink" href="#qt-installer-framework" title="Permanent link">&para;</a></h2>
-<p>The second innovation worth knowing is the ability to form QIF installers out of the box. All that is needed for our example is to add the qif option to the packaging command.</p>
+<p>The second innovation worth knowing is the ability to form QIF installers out of the box. All that is needed for our example is to add the qtifw option to the packaging command.</p>
 <p>Usage example.</p>
-<div class="highlight"><pre><span></span><code>andrei@HP:~/Hello/build$ cqtdeployer -bin Hello qif 
+<div class="highlight"><pre><span></span><code>andrei@HP:~/Hello/build$ cqtdeployer -bin Hello qtifw 
 </code></pre></div>
 <p>Just one simple command and the program gets a presentable look.</p>
 <p><img alt="image" src="https://user-images.githubusercontent.com/12465465/77245315-b3428d00-6c2e-11ea-9326-c23229020eb5.png" /></p>
@@ -1799,7 +1799,7 @@ For example, consider the following qss stylesheet.</p>
 <span class="p">}</span>
 </code></pre></div></p>
 <p>Let's check what we get in this case.</p>
-<div class="highlight"><pre><span></span><code>cqtdeployer<span class="w"> </span>-bin<span class="w"> </span>Hello<span class="w"> </span>qif<span class="w"> </span>-qifStyle<span class="w"> </span>./../style.qss
+<div class="highlight"><pre><span></span><code>cqtdeployer<span class="w"> </span>-bin<span class="w"> </span>Hello<span class="w"> </span>qtifw<span class="w"> </span>-qifStyle<span class="w"> </span>./../style.qss
 </code></pre></div>
 <p><img alt="image" src="https://user-images.githubusercontent.com/12465465/77245346-00266380-6c2f-11ea-8426-42bf58038458.png" /></p>
 <p>Here, in fact, is the dark theme of the installer.</p>
@@ -1910,11 +1910,11 @@ So, let's see what happened.</p>
 <p>As you can see from the result tree, we got 2 distributions.
 1. Dstro1 - contains the application Hello1
 2. Dstro2 - contains the remaining 2.</p>
-<p>Now let's check what happens if all this is packaged by the installer. Add the qif option to true in CQtDeployer.json: ** qif: true, **.</p>
+<p>Now let's check what happens if all this is packaged by the installer. Add the qtifw option to true in CQtDeployer.json: ** qtifw: true, **.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;binDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;.&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;clear&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;qif&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;qtifw&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;libDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;recursiveDepth&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;targetPackage&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>

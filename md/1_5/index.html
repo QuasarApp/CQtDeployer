@@ -1747,7 +1747,7 @@
 <h3 id="new-features">New features<a class="headerlink" href="#new-features" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added new theme of qif installer "quasarDark".</li>
-<li>Added support of work with custom template for qif option.</li>
+<li>Added support of work with custom template for qtifw option.</li>
 <li>Added support of debian packages.</li>
 <li>Added support of targets icons. now the icon option work with targets but not packages.</li>
 <li>Added support of the control custom translation files. </li>
@@ -1816,8 +1816,8 @@ By Default CQtDeployer create an independet debian packages.</p>
 <div class="highlight"><pre><span></span><code>cqtdeployer<span class="w"> </span>-bin<span class="w"> </span>mySimpleServer<span class="w"> </span>zip<span class="w"> </span>-qmake<span class="w"> </span>~/Qt/5.15.2/gcc_64/bin/qmake
 </code></pre></div></p>
 <h3 id="custom-qt-installer-framework-tempaltes">Custom Qt Installer Framework tempaltes.<a class="headerlink" href="#custom-qt-installer-framework-tempaltes" title="Permanent link">&para;</a></h3>
-<p>Now you can override default template of the cqtdeployer. To do this, you must pass the path to your template to the qif parameter.</p>
-<div class="highlight"><pre><span></span><code>cqtdeployer ... -qif /path/to/my/custom/qif/template
+<p>Now you can override default template of the cqtdeployer. To do this, you must pass the path to your template to the qtifw parameter.</p>
+<div class="highlight"><pre><span></span><code>cqtdeployer ... -qtifw /path/to/my/custom/qif/template
 </code></pre></div>
 <h3 id="template">Template<a class="headerlink" href="#template" title="Permanent link">&para;</a></h3>
 <p>The qif template should contain 2 folders:
@@ -1847,7 +1847,7 @@ By Default CQtDeployer create an independet debian packages.</p>
 </code></pre></div>
 <p>If the folder names do not match the package names then CQtDeployer will use the standard QIF package.</p>
 <p>If you have only one package then you can use the <strong>name</strong> option for set name the application.</p>
-<div class="highlight"><pre><span></span><code>cqtdeployer<span class="w"> </span>...<span class="w"> </span>-qif<span class="w"> </span>/path/to/my/custom/qif/template<span class="w"> </span>-name<span class="w"> </span>myCustomInstaller
+<div class="highlight"><pre><span></span><code>cqtdeployer<span class="w"> </span>...<span class="w"> </span>-qtifw<span class="w"> </span>/path/to/my/custom/qif/template<span class="w"> </span>-name<span class="w"> </span>myCustomInstaller
 </code></pre></div>
 <h4 id="do-not-forget-to-rename-the-your-package-folder-to-the-packaga-name-of-the-name-option">Do not forget to rename the your package folder to the packaga name of the name option.<a class="headerlink" href="#do-not-forget-to-rename-the-your-package-folder-to-the-packaga-name-of-the-name-option" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code>.

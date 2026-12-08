@@ -1731,7 +1731,10 @@
 </code></pre></div>
 <ul>
 <li>All options must begin with a '-' sign.</li>
-<li>After specifying the desired option, you must specify the value.</li>
+<li>The command line is parsed according to the rules of the Qt <code>QCommandLineParser</code> class: the double dash form of the option names (<code>--option</code>) also works and everything after the <code>--</code> separator is handled as the positional arguments.</li>
+<li>After specifying the desired option, you must specify the value. The value can be passed as the separate argument (<code>-option value</code>) or as the part of the option (<code>-option=value</code>).</li>
+<li>The boolean options are the flags of the <code>QCommandLineParser</code>: they take no value and both the bare token and the dashed form of the name work (<code>clear</code> and <code>-clear</code> are the same).</li>
+<li>The unknown options are rejected by the parser with the "Unknown options" error.</li>
 <li>Some options support enumerations (arrays of values). When initializing such options, specify the list of values through ',' without spaces. If you use any programming language and call the cqtdeployer process, then the array of values must be passed as 1 parameter.</li>
 <li>Some options support redistributions with the ability to select the target for which the flag will be applied. Target and values are separated using the ';' sign. Example -libOut target1;value1,target2;value2,defaultValue.</li>
 <li>To include a flag, simply include the flag name in the list of options.</li>
@@ -1828,11 +1831,11 @@
 </tr>
 <tr>
 <td>qtifw</td>
-<td>Create the QIF installer for deployment program"</td>
+<td>Create the QIF installer for deployment program.</td>
 </tr>
 <tr>
 <td></td>
-<td>Example: cqtdeployer qtifw" },</td>
+<td>Example: cqtdeployer qtifw</td>
 </tr>
 <tr>
 <td></td>
@@ -1843,20 +1846,16 @@
 <td>Examples: cqtdeployer -qtifw path/to/myCustom/qifw. More details can be found <a href="../QIF/">here</a></td>
 </tr>
 <tr>
-<td>qif</td>
-<td>DEPRECATED alias of the qtifw option (issue #738). The 'qif' option has been renamed to 'qtifw', please use the 'qtifw' option instead. The 'qif' option will be removed in a future release.</td>
-</tr>
-<tr>
 <td>qifFromSystem</td>
 <td>Force the use of the system binarycreator tool of the Qt Installer Framework (from the PATH or from the Qt installation of the qmake) instead of the bundled QIF tools of the CQtDeployer package.</td>
 </tr>
 <tr>
 <td>deb</td>
-<td>Create the deb package for deployment programm"</td>
+<td>Create the deb package for deployment program.</td>
 </tr>
 <tr>
 <td></td>
-<td>Example: cqtdeployer deb" },</td>
+<td>Example: cqtdeployer deb</td>
 </tr>
 <tr>
 <td></td>
