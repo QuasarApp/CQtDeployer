@@ -1,7 +1,7 @@
 #include "defaultdistro.h"
 
 #include <deployconfig.h>
-#include <deploycore.h>
+#include "deploycore.h"
 #include <packagecontrol.h>
 #include <pathutils.h>
 

@@ -77,7 +77,25 @@ jobs:
       id: strings
       shell: bash
       run: |
-        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+        # The build directory must not be <workspace>/build on the macOS
+        # runners. The CQtDeployer release that the cqtdeployer-install-action
+        # step downloads carries absolute rpaths to the build tree of the
+        # release build machine
+        # (/Users/runner/work/CQtDeployer/CQtDeployer/build/...), which is the
+        # same path as the workspace of the macOS PR runners of this repository
+        # (the release workflow builds into <workspace>/build). The rpaths of
+        # the release binary are searched by dyld before the @executable_path
+        # rpath that the install action adds, so as soon as a build tree exists
+        # at <workspace>/build, the installed release tool resolves its
+        # libQuasarApp.dylib / libDeploy.dylib dependencies to the freshly
+        # built libraries of the checked out branch instead of the ones bundled
+        # with the release. When a pull request changes the ABI of those
+        # libraries (as the QuasarAppLib update of this branch does), the
+        # release tool aborts with a dyld "Symbol not found" error (exit code
+        # 134) as soon as the unit tests invoke it through the deployTest*
+        # targets. Building into a directory that does not collide with the
+        # baked-in rpaths keeps the release tool on its own bundled libraries.
+        echo "build-output-dir=${{ github.workspace }}/build-cqt" >> "$GITHUB_OUTPUT"
 
     - name: Install CQtDeployer
       # The install action downloads the *_Linux_aarch64.zip asset on the

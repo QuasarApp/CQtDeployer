@@ -14,7 +14,7 @@
 #include "dependenciesscanner.h"
 #include "packing.h"
 
-#include <quasarapp.h>
+#include "Params/params.h"
 #include <QFileInfo>
 
 namespace {

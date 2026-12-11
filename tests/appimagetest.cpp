@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2026 QuasarApp.
+// Copyright (C) 2027 QuasarApp.
 // Distributed under the lgplv3 software license, see the accompanying
 // Everyone is permitted to copy and distribute verbatim copies
 // of this license document, but changing it is not allowed.
@@ -7,7 +7,7 @@
 
 #include "appimagetest.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -189,10 +189,12 @@ QString AppImageTest::extractAppImageDir(const QFileInfo &appImage, const QStrin
 void AppImageTest::optionTableCheck() {
     // The option table check is platform independent (the options are
     // registered on every platform, the appimage packages are created on
-    // the Linux hosts only, issue #898).
+    // the Linux hosts only, issue #898). The options table is the
+    // QCommandLineOption list of the DeployCore class (the updated
+    // QuasarAppLib Params API, issue #931).
     const auto options = DeployCore::avilableOptions();
 
-    const QuasarAppUtils::OptionData *appimageOption = nullptr;
+    const QCommandLineOption *appimageOption = nullptr;
     for (const auto &option: options) {
         if (option.names().contains("appimage")) {
             appimageOption = &option;
@@ -203,7 +205,9 @@ void AppImageTest::optionTableCheck() {
              "The appimage option is not registered in the options table");
     if (appimageOption != nullptr) {
         QCOMPARE(appimageOption->names(), (QStringList() << "appimage"));
-        QVERIFY(!appimageOption->isDepricated());
+        // The appimage option is a boolean option (a flag of the
+        // QCommandLineParser): it takes no value.
+        QVERIFY(appimageOption->valueName().isEmpty());
     }
 }
 

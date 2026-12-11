@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2026 QuasarApp.
+// Copyright (C) 2027 QuasarApp.
 // Distributed under the lgplv3 software license, see the accompanying
 // Everyone is permitted to copy and distribute verbatim copies
 // of this license document, but changing it is not allowed.
@@ -7,7 +7,7 @@
 
 #include "filemanagertest.h"
 #include "filemanager.h"
-#include "settings.h"
+#include "Settings/settings.h"
 
 bool FileManagerTest::createFile(const QString &path, const QString &content) const {
     QFile f(path);

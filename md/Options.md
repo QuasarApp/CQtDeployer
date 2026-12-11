@@ -6,9 +6,11 @@ General rules for using options
 cqtdeployer -option1 value1 -option2 list, of, values ​​flag1 flag2 flag3
 ```
 
-* The command line of the tool is parsed with the Qt `QCommandLineParser` (the official Qt command line parser). The options with the value are written with the '-' prefix: the `-option value` form (the value is the separate argument of the command line) or the `-option=value` form (the value is inlined into the option argument with the '=' separator). The double-dash form of the option (the `--option value` form of the command line) is accepted too.
-* The distribution options and the boolean flags of the tool (the `qtifw`, `deb`, `zip`, `appimage`, `dmg`, `clear`, `force-clear`, ... options of the command line) can be written without the '-' prefix (the flag form of the command line).
-* After specifying the desired option, you must specify the value.
+* All options must begin with a '-' sign.
+* The command line is parsed according to the rules of the Qt `QCommandLineParser` class: the double dash form of the option names (`--option`) also works and everything after the `--` separator is handled as the positional arguments.
+* After specifying the desired option, you must specify the value. The value can be passed as the separate argument (`-option value`) or as the part of the option (`-option=value`).
+* The boolean options are the flags of the `QCommandLineParser`: they take no value and both the bare token and the dashed form of the name work (`clear` and `-clear` are the same).
+* The unknown options are rejected by the parser with the "Unknown options" error.
 * Some options support enumerations (arrays of values). When initializing such options, specify the list of values through ',' without spaces. If you use any programming language and call the cqtdeployer process, then the array of values must be passed as 1 parameter.
 * Some options support redistributions with the ability to select the target or the package for which the flag will be applied. The target/package and values are separated using the ';' sign. Example -libOut package1;value1,package2;value2,defaultValue. The target and the package names are selectors (the exact/glob semantics, see the [Target selectors](Packing.md#target-selectors) and the [Package selectors](Packing.md#package-selectors) documentation).
 * To include a flag, simply include the flag name in the list of options.
@@ -60,14 +62,13 @@ cqtdeployer -option1 value1 -option2 list, of, values ​​flag1 flag2 flag3
 |   noCheckPATH               | Disables automatic search of paths to qmake in system PATH.     |
 |   noRecursiveiIgnoreEnv     | Disables recursive ignore for ignoreEnv option.                 |
 |   v / version               | Shows compiled version                                          |
-|   qtifw                     | Create the QIF installer for deployment program"              |
-|                             | Example: cqtdeployer qtifw" },                              |
+|   qtifw                     | Create the QIF installer for deployment program.              |
+|                             | Example: cqtdeployer qtifw                                  |
 |                             | Starting with CQtDeployer 1.5 you can specify the path to your own installer template. |
 |                             | Examples: cqtdeployer -qtifw path/to/myCustom/qifw. More details can be found [here](QIF.md) |
-|   qif                       | DEPRECATED alias of the qtifw option (issue #738). The 'qif' option has been renamed to 'qtifw', please use the 'qtifw' option instead. The 'qif' option will be removed in a future release. |
 |   qifFromSystem             | Force the use of the system binarycreator tool of the Qt Installer Framework (from the PATH or from the Qt installation of the qmake) instead of the bundled QIF tools of the CQtDeployer package. |
-|   deb                       | Create the deb package for deployment programm"              |
-|                             | Example: cqtdeployer deb" },                              |
+|   deb                       | Create the deb package for deployment program.              |
+|                             | Example: cqtdeployer deb                                  |
 |                             | you can specify the path to your own DEBIAN template. |
 |                             | Examples: cqtdeployer -deb path/to/myCustom/DEBIAN. More details can be found [here](DEB.md) |
 |   appimage                  | Create the AppImage package for deployment programm (Linux only, issue #898) |

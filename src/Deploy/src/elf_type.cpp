@@ -1,5 +1,5 @@
 //#
-//# Copyright (C) 2018-2026 QuasarApp.
+//# Copyright (C) 2018-2027 QuasarApp.
 //# Distributed under the lgplv3 software license, see the accompanying
 //# Everyone is permitted to copy and distribute verbatim copies
 //# of this license document, but changing it is not allowed.
@@ -7,7 +7,7 @@
 
 #include "elf_type.h"
 #include <QFileInfo>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 
 #include <LIEF/ELF.hpp>
 

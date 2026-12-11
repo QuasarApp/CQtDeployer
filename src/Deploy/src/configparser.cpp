@@ -1,5 +1,5 @@
 //#
-//# Copyright (C) 2018-2026 QuasarApp.
+//# Copyright (C) 2018-2027 QuasarApp.
 //# Distributed under the lgplv3 software license, see the accompanying
 //# Everyone is permitted to copy and distribute verbatim copies
 //# of this license document, but changing it is not allowed.
@@ -28,7 +28,7 @@
 #include <Distributions/dmg.h>
 #include <Distributions/qif.h>
 #include <Distributions/ziparhive.h>
-#include <qaplatformutils.h>
+#include "Utils/qaplatformutils.h"
 
 
 /**
@@ -1813,11 +1813,9 @@ QList<iDistribution *> ConfigParser::getDistribution() {
 #endif
     }
 
-    // The 'qif' option was renamed to 'qtifw' (issue #738). The old name is
-    // still accepted for backward compatibility; it is marked as deprecated
-    // in the help (see DeployCore::avilableOptions()).
-    if (QuasarAppUtils::Params::isEndable("qtifw") ||
-        QuasarAppUtils::Params::isEndable("qif")) {
+    // The 'qif' option was renamed to 'qtifw' (issue #738) and the old name
+    // is not supported anymore (the deprecated options support is dropped).
+    if (QuasarAppUtils::Params::isEndable("qtifw")) {
         auto qif = new QIF(_fileManager);
         if (qif->isAvailable()) {
             distros.push_back(qif);
@@ -1908,7 +1906,7 @@ bool ConfigParser::checkSnapPermisions() {
     bool system = QuasarAppUtils::Params::isEndable("deploySystem") ||
             QuasarAppUtils::Params::isEndable("extraLibs");
 
-    if (system && !QuasarAppUtils::PlatformUtils::checkSystemBakupSnapInterface()) {
+    if (system && !QuasarAppUtils::PlatformUtils::checkSystemBackupSnapInterface()) {
 
         qCritical() << "You use a deploySystem or extraLibs options,"
                        " but not added permision system-backup for cqtdeployer."
@@ -2018,21 +2016,24 @@ ConfigParser::ConfigParser(FileManager *filemanager, PluginsParser *pluginsParse
     assert(_scaner);
     assert(_packing);
 
-    // The directory of the executable file of the tool (the review of
-    // the PR #928: the directory of the executable file of the tool
-    // replaces the getCurrentExecutableDir method of the QuasarAppLib
-    // Params class, the parseParams side effect of the old parser): the
-    // DeployCore::executableDir method uses the
-    // QCoreApplication::applicationDirPath method of the Qt when the
-    // QCoreApplication instance of the process is available and
-    // resolves the path of the executable file with the system API of
-    // the host platform otherwise (the processes without the
-    // QCoreApplication instance get the empty string and the warning
-    // from the applicationDirPath method of the Qt, the empty value of
-    // the appDir variable breaks the deploy environment of the tool).
-    _config.appDir = DeployCore::executableDir();
-    if (_config.appDir.right(4) == "/bin") {
-        _config.appDir = _config.appDir.left(_config.appDir.size() - 4);
+    if (QuasarAppUtils::PlatformUtils::isSnap()) {
+        _config.appDir =  QuasarAppUtils::PlatformUtils::snapRootFS() + "/snap/cqtdeployer/current";
+    } else {
+        // The directory of the executable file of the tool (the review of
+        // the PR #928: the directory of the executable file of the tool
+        // replaces the getCurrentExecutableDir method of the QuasarAppLib
+        // Params class): the DeployCore::executableDir method uses the
+        // QCoreApplication::applicationDirPath method of the Qt when the
+        // QCoreApplication instance of the process is available and
+        // resolves the path of the executable file with the system API of
+        // the host platform otherwise (the processes without the
+        // QCoreApplication instance get the empty string and the warning
+        // from the applicationDirPath method of the Qt, the empty value of
+        // the appDir variable breaks the deploy environment of the tool).
+        _config.appDir = DeployCore::executableDir();
+        if (_config.appDir.right(4) == "/bin") {
+            _config.appDir = _config.appDir.left(_config.appDir.size() - 4);
+        }
     }
 
     qDebug() << "appDir = " + _config.appDir;

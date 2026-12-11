@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2026 QuasarApp.
+// Copyright (C) 2027 QuasarApp.
 // Distributed under the lgplv3 software license, see the accompanying
 // Everyone is permitted to copy and distribute verbatim copies
 // of this license document, but changing it is not allowed.
@@ -8,7 +8,7 @@
 
 #include "dmgtest.h"
 
-#include <deploycore.h>
+#include "deploycore.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -162,16 +162,18 @@ bool DmgTest::dmgIsUdif(const QFileInfo &dmg) {
 void DmgTest::optionTableCheck() {
     // The dmg + the dmgOut options are registered in the options table
     // of the DeployCore (the same check pattern as the AppImage and the
-    // Qifw tests, issue #899).
+    // Qifw tests, issue #899). The options table is the
+    // QCommandLineOption list (the updated QuasarAppLib Params API,
+    // issue #931).
     const auto options = DeployCore::avilableOptions();
 
-    const QuasarAppUtils::OptionData *dmgOption = nullptr;
-    const QuasarAppUtils::OptionData *dmgOutOption = nullptr;
+    const QCommandLineOption *dmgOption = nullptr;
+    const QCommandLineOption *dmgOutOption = nullptr;
     for (const auto &option: options) {
         if (option.names().contains("dmg")) {
             dmgOption = &option;
         }
-        if (option.names().contains("-dmgOut")) {
+        if (option.names().contains("dmgOut")) {
             dmgOutOption = &option;
         }
     }
@@ -183,6 +185,9 @@ void DmgTest::optionTableCheck() {
         QCOMPARE(dmgOption->names(), (QStringList() << "dmg"));
         QVERIFY(dmgOption->description().contains("hdiutil"));
         QVERIFY(dmgOption->description().contains("macOS"));
+        // The dmg option is a boolean option (a flag of the
+        // QCommandLineParser): it takes no value.
+        QVERIFY(dmgOption->valueName().isEmpty());
     }
 
     // The dmgOut option is registered (the name of the output file,
@@ -190,8 +195,9 @@ void DmgTest::optionTableCheck() {
     QVERIFY2(dmgOutOption != nullptr,
              "The dmgOut option is not registered in the options table");
     if (dmgOutOption != nullptr) {
-        QCOMPARE(dmgOutOption->names(), (QStringList() << "-dmgOut"));
+        QCOMPARE(dmgOutOption->names(), (QStringList() << "dmgOut"));
         QVERIFY(dmgOutOption->description().contains("DMG"));
+        QVERIFY(!dmgOutOption->valueName().isEmpty());
     }
 }
 

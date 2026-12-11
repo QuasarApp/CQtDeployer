@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2026 QuasarApp.
+// Copyright (C) 2027 QuasarApp.
 // Distributed under the lgplv3 software license, see the accompanying
 // Everyone is permitted to copy and distribute verbatim copies
 // of this license document, but changing it is not allowed.
@@ -58,7 +58,7 @@ void DistroModuleTest::metaData() {
     module.setName("My Package");
     module.setDescription("A test package");
     module.setVersion("1.0.0");
-    module.setReleaseData("2026-01-01");
+    module.setReleaseData("2027-01-01");
     module.setPublisher("QuasarApp");
     module.setHomePage("https://quasarapp.com");
     module.setPrefix("myapp");
@@ -66,7 +66,7 @@ void DistroModuleTest::metaData() {
     QCOMPARE(module.name(), QString("My Package"));
     QCOMPARE(module.description(), QString("A test package"));
     QCOMPARE(module.version(), QString("1.0.0"));
-    QCOMPARE(module.releaseData(), QString("2026-01-01"));
+    QCOMPARE(module.releaseData(), QString("2027-01-01"));
     QCOMPARE(module.publisher(), QString("QuasarApp"));
     QCOMPARE(module.homePage(), QString("https://quasarapp.com"));
     QCOMPARE(module.prefix(), QString("myapp"));

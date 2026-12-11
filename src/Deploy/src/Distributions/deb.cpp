@@ -3,7 +3,7 @@
 #include <deployconfig.h>
 #include <pathutils.h>
 #include <packagecontrol.h>
-#include <quasarapp.h>
+#include "Core/quasarapp.h"
 #include <QFileInfo>
 
 Deb::Deb(FileManager *fileManager):

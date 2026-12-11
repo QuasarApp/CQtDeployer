@@ -1,11 +1,11 @@
 #
-# Copyright (C) 2020-2026 QuasarApp.
+# Copyright (C) 2020-2027 QuasarApp.
 # Distributed under the lgplv3 software license, see the accompanying
 # Everyone is permitted to copy and distribute verbatim copies
 # of this license document, but changing it is not allowed.
 #
 
-cmake_minimum_required(VERSION 3.18)
+cmake_minimum_required(VERSION 3.19)
 
 #
 # Fast unit tests (issue #861).
@@ -63,6 +63,14 @@ foreach (TEST_CLASS ${TEST_CLASSES})
     target_link_libraries(${TEST_EXEC} PRIVATE Qt${QT_VERSION_MAJOR}::Test Deploy)
 
     # Register the test executable with the QuasarApp CI test targets.
+    # The addTestsArg function of the updated QuasarApp CMake helper
+    # (submodules/QuasarAppLib/CMake/QuasarAppCITargets.cmake) resolves the
+    # output directory of the test target with
+    # get_target_property(output_dir ${target_name} ${prop_name}), but
+    # target_name is not a parameter of the function (issue #931, the
+    # closed PR #932 CI failure). CMake resolves the undefined variable in
+    # the calling scope, so pass the test target name through it.
+    set(target_name ${TEST_EXEC})
     addTestsArg(${TEST_CLASS} ${TEST_EXEC} "-o;test_report.txt;-txt")
 
     add_dependencies(deployTest${TEST_CLASS} ${TEST_EXEC} prepareTestDir)
