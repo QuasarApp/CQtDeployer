@@ -21,8 +21,12 @@ class TargetInfo;
  * all our argumets where is posible"). The tests run the real option
  * pipeline of the ConfigParser (the initPackages and the configureTargets
  * methods, the friend access of the DeployTargetTest class is declared in
- * the configparser.h) with the console parameters set in the
- * QuasarAppUtils::Params object and verify that every argument of the tool
+ * the configparser.h) with the options that the command line of the test
+ * sets with the real command line pipeline of the tool (the
+ * DeployCore::fixShellExpandedGlobs merge of the shell-expanded '*' globs
+ * and the QCommandLineParser based Params::parseParams method with the
+ * options table of the DeployCore class), the same way as the user types
+ * the options into the command line, and verify that every argument of the tool
  * that selects a target (-targetPackage, -icon, -runScript, -extraDepends,
  * -disableShortCut and the -disableRunScript options) uses the single
  * DeployConfig::getTargetsListByFilter() selector: a selector that does not

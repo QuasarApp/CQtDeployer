@@ -29,8 +29,12 @@ class ConfigParser;
  * the single DeployConfig::getPackagesListByFilter() entry point. The
  * tests run the real option pipeline of the ConfigParser (the
  * initDistroStruct method, the friend access of the DeployPackageTest
- * class is declared in the configparser.h) with the console parameters
- * set in the QuasarAppUtils::Params object and verify that the
+ * class is declared in the configparser.h) with the options that the
+ * command line of the test sets with the real command line pipeline of the
+ * tool (the DeployCore::fixShellExpandedGlobs merge of the shell-expanded
+ * '*' globs and the QCommandLineParser based Params::parseParams method
+ * with the options table of the DeployCore class), the same way as the user
+ * types the options into the command line, and verify that the
  * -name and the -description options (the representatives of the
  * package options pipeline) use the package selector: a selector that
  * does not contain the '*' character must equal the package name

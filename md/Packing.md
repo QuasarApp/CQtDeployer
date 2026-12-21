@@ -62,6 +62,21 @@ targets and the `linuxPackage` package from the `linux` target. Without
 the `*` the `win` selector would not match any target, because a plain
 selector must equal the target name exactly.
 
+The pattern of the selector is the `*` glob and nothing else: the regular
+expression special characters of the selector are matched literally (the
+`.` of the selector is a dot, not a "any character" wildcard, the `?`,
+the `+`, the `[`, the `(`, the `^` and the `$` are the normal characters
+too), so a regular expression like `win.*` or `win\d+` selects no target.
+Write the `*` glob (`win*`) instead of the regular expression, or the
+exact name of the target (`win32`). A selector without a match is not
+ignored silently: the tool prints the "no matches were found for this
+pattern" warning and creates no package for it.
+
+The selector is the same in the command line and in the JSON
+configuration file of the tool (the `-confFile` option): the value of the
+option in the configuration file is the selector, so the config file and
+the command line use the single selector of the tool.
+
 
 You can also do the same in the config file
 
@@ -127,7 +142,11 @@ cqtdeployer ... -name win*Package;Windows Package
 sets the `Windows Package` name to the `win32Package` and the
 `win64Package` packages and the `linuxPackage` package keeps its name.
 Without the `*` the `winPackage` selector would not match any package,
-because a plain selector must equal the package name exactly.
+because a plain selector must equal the package name exactly. The
+package selector takes the same selectors as the target selector (the
+`*` glob, the regular expression special characters are matched
+literally) in the command line and in the JSON configuration file of the
+tool.
 
 ### Command line globs
 

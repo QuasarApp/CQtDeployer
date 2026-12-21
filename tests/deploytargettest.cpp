@@ -8,6 +8,7 @@
 #include "deploytargettest.h"
 #include "configparser.h"
 #include "deployconfig.h"
+#include "deploycore.h"
 #include "targetinfo.h"
 #include "filemanager.h"
 #include "pluginsparser.h"
@@ -42,6 +43,22 @@ TargetInfo makeTarget(const QString &path, const QString &name) {
     target.setName(name);
     target.setPlatform(Unix_x86_64);
     return target;
+}
+
+/**
+ * @brief parseConsole - parses the @a args of the command line with the real
+ *  command line pipeline of the tool: the DeployCore::fixShellExpandedGlobs
+ *  merge of the file arguments of the shell-expanded '*' globs and the
+ *  QCommandLineParser based Params::parseParams method with the options table
+ *  of the DeployCore class. The tests set the options of the tool this way,
+ *  the same way as the user types them into the command line (issue #311,
+ *  the review of the PR #928: the selector of the tool must be tested with
+ *  the value of the command line argument).
+ */
+bool parseConsole(const QStringList &args) {
+    return QuasarAppUtils::Params::parseParams(
+                DeployCore::fixShellExpandedGlobs(args),
+                DeployCore::avilableOptions());
 }
 
 } // namespace
@@ -80,8 +97,8 @@ void DeployTargetTest::targetPackageSelector() {
     // The '*' glob of the targetPackage option selects all the targets
     // that match the pattern and the plain 'linux' selector selects only
     // the exact target (issue #311).
-    QuasarAppUtils::Params::setEnable("targetPackage", true);
-    QuasarAppUtils::Params::setArg("targetPackage", "winPackage;win*,linuxPackage;linux");
+    QVERIFY(parseConsole({QStringLiteral("-targetPackage"),
+                          QStringLiteral("winPackage;win*,linuxPackage;linux")}));
     QVERIFY(parser->initPackages());
 
     QVERIFY(parser->_config.packagesEdit().contains("winPackage"));
@@ -106,8 +123,8 @@ void DeployTargetTest::targetPackagePlainSelector() {
     // so it selects nothing (the "no matches were found for this pattern"
     // warning is printed and the package is not created) and all the
     // targets stay in the default package.
-    QuasarAppUtils::Params::setEnable("targetPackage", true);
-    QuasarAppUtils::Params::setArg("targetPackage", "pkg;win");
+    QVERIFY(parseConsole({QStringLiteral("-targetPackage"),
+                          QStringLiteral("pkg;win")}));
     QVERIFY(parser->initPackages());
 
     QVERIFY(!parser->_config.packagesEdit().contains("pkg"));
@@ -128,7 +145,7 @@ void DeployTargetTest::iconSelector() {
 
     // The '*' glob of the icon option is case-insensitive: all the win*
     // targets get the icon and the linux target keeps the default icon.
-    QuasarAppUtils::Params::setArg("icon", "WIN*;icon.png");
+    QVERIFY(parseConsole({QStringLiteral("-icon"), QStringLiteral("WIN*;icon.png")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "win32").getIcon(), QString("icon.png"));
@@ -144,7 +161,7 @@ void DeployTargetTest::iconSelector() {
     // 'contains' substring match ('win') selects nothing.
     parser = createParser();
     addDefaultTargets(*parser);
-    QuasarAppUtils::Params::setArg("icon", "linux;linux.png");
+    QVERIFY(parseConsole({QStringLiteral("-icon"), QStringLiteral("linux;linux.png")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "linux").getIcon(), QString("linux.png"));
@@ -165,7 +182,8 @@ void DeployTargetTest::runScriptSelector() {
 
     // The '*' glob of the runScript option selects all the win* targets,
     // the linux target keeps the default run script.
-    QuasarAppUtils::Params::setArg("runScript", "win*;custom.sh");
+    QVERIFY(parseConsole({QStringLiteral("-runScript"),
+                          QStringLiteral("win*;custom.sh")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "win32").getRunScript(), QString("custom.sh"));
@@ -180,7 +198,8 @@ void DeployTargetTest::runScriptSelector() {
     // The plain selector selects only the exact target.
     parser = createParser();
     addDefaultTargets(*parser);
-    QuasarAppUtils::Params::setArg("runScript", "linux;linux.sh");
+    QVERIFY(parseConsole({QStringLiteral("-runScript"),
+                          QStringLiteral("linux;linux.sh")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "linux").getRunScript(), QString("linux.sh"));
@@ -200,7 +219,8 @@ void DeployTargetTest::extraDependsSelector() {
 
     // The '*' glob of the extraDepends option adds the dependency to all
     // the win* targets only.
-    QuasarAppUtils::Params::setArg("extraDepends", "win*;libssl.so");
+    QVERIFY(parseConsole({QStringLiteral("-extraDepends"),
+                          QStringLiteral("win*;libssl.so")}));
     QVERIFY(parser->configureTargets());
 
     QVERIFY(targetOf(*parser, "win32").getDependncies().contains("libssl.so"));
@@ -215,7 +235,8 @@ void DeployTargetTest::extraDependsSelector() {
     // all the targets and the plain selector selects only the exact target.
     parser = createParser();
     addDefaultTargets(*parser);
-    QuasarAppUtils::Params::setArg("extraDepends", "libz.so,linux;libpng.so");
+    QVERIFY(parseConsole({QStringLiteral("-extraDepends"),
+                          QStringLiteral("libz.so,linux;libpng.so")}));
     QVERIFY(parser->configureTargets());
 
     QVERIFY(targetOf(*parser, "win32").getDependncies().contains("libz.so"));
@@ -236,7 +257,8 @@ void DeployTargetTest::disableShortCutSelector() {
 
     // The '*' glob of the disableShortCut option disables the shortcut
     // generation for all the win* targets only.
-    QuasarAppUtils::Params::setArg("disableShortCut", "win*");
+    QVERIFY(parseConsole({QStringLiteral("-disableShortCut"),
+                          QStringLiteral("win*")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "win32").getShortCut(), false);
@@ -251,7 +273,8 @@ void DeployTargetTest::disableShortCutSelector() {
     // 'contains' substring match ('win') selects nothing.
     parser = createParser();
     addDefaultTargets(*parser);
-    QuasarAppUtils::Params::setArg("disableShortCut", "linux");
+    QVERIFY(parseConsole({QStringLiteral("-disableShortCut"),
+                          QStringLiteral("linux")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "linux").getShortCut(), false);
@@ -271,7 +294,8 @@ void DeployTargetTest::disableRunScriptSelector() {
 
     // The '*' glob of the disableRunScript option disables the run script
     // generation for all the win* targets only.
-    QuasarAppUtils::Params::setArg("disableRunScript", "win*");
+    QVERIFY(parseConsole({QStringLiteral("-disableRunScript"),
+                          QStringLiteral("win*")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "win32").fEnableRunScript(), false);
@@ -285,7 +309,8 @@ void DeployTargetTest::disableRunScriptSelector() {
     // The plain selector selects only the exact target.
     parser = createParser();
     addDefaultTargets(*parser);
-    QuasarAppUtils::Params::setArg("disableRunScript", "linux");
+    QVERIFY(parseConsole({QStringLiteral("-disableRunScript"),
+                          QStringLiteral("linux")}));
     QVERIFY(parser->configureTargets());
 
     QCOMPARE(targetOf(*parser, "linux").fEnableRunScript(), false);

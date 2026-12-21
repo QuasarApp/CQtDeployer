@@ -35,6 +35,7 @@ public:
     const DeployConfig* config() const;
     friend class DeployTargetTest;
     friend class DeployPackageTest;
+    friend class DeploySelectorTest;
     friend class IconsTest;
     friend class SetTargetDirTest;
 

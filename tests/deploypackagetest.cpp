@@ -8,6 +8,7 @@
 #include "deploypackagetest.h"
 #include "configparser.h"
 #include "deployconfig.h"
+#include "deploycore.h"
 #include "distromodule.h"
 #include "filemanager.h"
 #include "pluginsparser.h"
@@ -33,6 +34,22 @@ ConfigParser *createParser() {
     static Packing packing(&fileManager);
 
     return new ConfigParser(&fileManager, &pluginsParser, &scanner, &packing);
+}
+
+/**
+ * @brief parseConsole - parses the @a args of the command line with the real
+ *  command line pipeline of the tool: the DeployCore::fixShellExpandedGlobs
+ *  merge of the file arguments of the shell-expanded '*' globs and the
+ *  QCommandLineParser based Params::parseParams method with the options table
+ *  of the DeployCore class. The tests set the options of the tool this way,
+ *  the same way as the user types them into the command line (issue #311,
+ *  the review of the PR #928: the selector of the tool must be tested with
+ *  the value of the command line argument).
+ */
+bool parseConsole(const QStringList &args) {
+    return QuasarAppUtils::Params::parseParams(
+                DeployCore::fixShellExpandedGlobs(args),
+                DeployCore::avilableOptions());
 }
 
 } // namespace
@@ -67,8 +84,9 @@ void DeployPackageTest::packageSelectorExact() {
     // name exactly (the comparison is case-insensitive, issue #311):
     // the 'WIN32PACKAGE' selector selects only the 'win32Package'
     // package.
-    QuasarAppUtils::Params::setEnable("name", true);
-    QuasarAppUtils::Params::setArg("name", "WIN32PACKAGE;Win 32 Name,win64GccPackage;Gcc Name");
+    QVERIFY(parseConsole({QStringLiteral("-name"),
+                          QStringLiteral("WIN32PACKAGE;Win 32 Name,"
+                                         "win64GccPackage;Gcc Name")}));
     QVERIFY(parser->initDistroStruct());
 
     QCOMPARE(parser->_config.packagesEdit().value("win32Package", DistroModule{"win32Package"}).name(),
@@ -93,8 +111,8 @@ void DeployPackageTest::packageSelectorWildcard() {
     // The '*' glob of the package option selects all the packages that
     // match the pattern and the other packages stay unchanged (issue
     // #311).
-    QuasarAppUtils::Params::setEnable("description", true);
-    QuasarAppUtils::Params::setArg("description", "win*Package;Windows Description");
+    QVERIFY(parseConsole({QStringLiteral("-description"),
+                          QStringLiteral("win*Package;Windows Description")}));
     QVERIFY(parser->initDistroStruct());
 
     QCOMPARE(parser->_config.packagesEdit().value("win32Package", DistroModule{"win32Package"}).description(),
@@ -122,8 +140,7 @@ void DeployPackageTest::packageSelectorNoMatch() {
     // 'contains' substring match of the selector is gone (issue #311),
     // the package is not created (the allowEmptyPackages option is not
     // enabled) and the option is failed.
-    QuasarAppUtils::Params::setEnable("name", true);
-    QuasarAppUtils::Params::setArg("name", "win;Win Name");
+    QVERIFY(parseConsole({QStringLiteral("-name"), QStringLiteral("win;Win Name")}));
     QVERIFY(!parser->initDistroStruct());
 
     QVERIFY(!parser->_config.packagesEdit().contains("win"));
@@ -140,8 +157,7 @@ void DeployPackageTest::packageSelectorGlobNoMatch() {
 
     // A glob pattern without a match selects nothing: the pattern cannot
     // name the package to create, so the option is failed (issue #311).
-    QuasarAppUtils::Params::setEnable("name", true);
-    QuasarAppUtils::Params::setArg("name", "nope*;Win Name");
+    QVERIFY(parseConsole({QStringLiteral("-name"), QStringLiteral("nope*;Win Name")}));
     QVERIFY(!parser->initDistroStruct());
 
     delete parser;
@@ -155,9 +171,9 @@ void DeployPackageTest::packageAllowEmpty() {
     // A plain selector without a match keeps the old behavior: the
     // package is created on the fly when the allowEmptyPackages option
     // is enabled (issue #311).
-    QuasarAppUtils::Params::setEnable("allowEmptyPackages", true);
-    QuasarAppUtils::Params::setEnable("name", true);
-    QuasarAppUtils::Params::setArg("name", "newPackage;New Name");
+    QVERIFY(parseConsole({QStringLiteral("-allowEmptyPackages"),
+                          QStringLiteral("-name"),
+                          QStringLiteral("newPackage;New Name")}));
     QVERIFY(parser->initDistroStruct());
 
     QVERIFY(parser->_config.packagesEdit().contains("newPackage"));
@@ -174,8 +190,7 @@ void DeployPackageTest::packageDefaultChooser() {
 
     // A value without the package selector (the single level value) is
     // set to the default package (issue #311).
-    QuasarAppUtils::Params::setEnable("name", true);
-    QuasarAppUtils::Params::setArg("name", "Default Name");
+    QVERIFY(parseConsole({QStringLiteral("-name"), QStringLiteral("Default Name")}));
     QVERIFY(parser->initDistroStruct());
 
     QCOMPARE(parser->_config.getDefaultPackage(), QString("Application"));
