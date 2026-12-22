@@ -38,7 +38,17 @@ jobs:
       - name: Install MkDocs and the Material theme
         run: |
           python -m pip install --upgrade pip
-          pip install mkdocs==1.6.1 mkdocs-material==9.7.7
+          # Pygments is requested explicitly (issue #939): the GitHub
+          # Actions ubuntu image preinstalls an old Pygments in the
+          # system dist-packages, and the current pymdown-extensions
+          # (the highlighting backend of the Material theme) needs
+          # Pygments 2.20+ but declares it only through an optional
+          # extra, so pip keeps the old system copy and the site build
+          # aborts with "Pymdownx Highlight requires at least Pygments
+          # 2.20+ if enabling Pygments". Naming the requirement here
+          # installs a new enough Pygments into the user
+          # site-packages, which shadows the system copy.
+          pip install mkdocs==1.6.1 mkdocs-material==9.7.7 'pygments>=2.20'
 
       - name: Build the documentation site
         run: |
