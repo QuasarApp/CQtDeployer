@@ -1581,10 +1581,10 @@ To create a new package, use the -targetPackage [package; tar1] option</p>
 </ul>
 <p>Or you can describe packages in <a href="../DeployConfigFile/">configuration file</a></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;package&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;tar1&quot;</span>
+<span class="w">        </span><span class="s2">"package"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"tar1"</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">],</span>
 <span class="p">}</span>
@@ -1598,7 +1598,7 @@ license as an agreement before the installation starts.</p>
 the package of the installer template (the original file name is kept) and the <code>Licenses</code>
 element is added to the <code>package.xml</code> of the package, for example:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;Licenses&gt;</span>
-<span class="w">    </span><span class="nt">&lt;License</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;LICENSE&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;LICENSE.txt&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;License</span><span class="w"> </span><span class="na">name=</span><span class="s">"LICENSE"</span><span class="w"> </span><span class="na">file=</span><span class="s">"LICENSE.txt"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/Licenses&gt;</span>
 </code></pre></div>
 <p>Where:</p>
@@ -1635,10 +1635,10 @@ meta directory of the package only and keeps the <code>Licenses</code> element o
 <h3 id="attention">Attention<a class="headerlink" href="#attention" title="Permanent link">&para;</a></h3>
 <p>The name of the packages in the packages folder must match the names of the packages during deployment.</p>
 <p>For example:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;myCustomInstaller&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;tar1&quot;</span>
+<span class="w">        </span><span class="s2">"myCustomInstaller"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"tar1"</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">],</span>
 </code></pre></div>
@@ -1664,7 +1664,7 @@ meta directory of the package only and keeps the <code>Licenses</code> element o
 │<span class="w">   </span>├──<span class="w"> </span>config.xml
 │<span class="w">   </span>└──<span class="w"> </span>style.qss
 └──<span class="w"> </span>packages
-<span class="w">    </span>└──<span class="w"> </span>myCustomInstaller<span class="w">  </span>&lt;&lt;<span class="w"> </span><span class="s2">&quot;This is folder of the your package&quot;</span>
+<span class="w">    </span>└──<span class="w"> </span>myCustomInstaller<span class="w">  </span>&lt;&lt;<span class="w"> </span><span class="s2">"This is folder of the your package"</span>
 <span class="w">        </span>└──<span class="w"> </span>meta
 <span class="w">            </span>├──<span class="w"> </span>installscript.qs
 <span class="w">            </span>└──<span class="w"> </span>package.xml
@@ -1692,14 +1692,14 @@ If you create multi packages distribution then you need to configure your packag
 <p>You also can use the config file for configure templates.</p>
 <p>Config.json</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;qtifw&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;bin&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;myExecutable1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;myExecutable2&quot;</span>
+<span class="w">    </span><span class="nt">"qtifw"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"myExecutable1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"myExecutable2"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;p1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;myExecutable1&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;p2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;myExecutable2&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"p1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"myExecutable1"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"p2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"myExecutable2"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>

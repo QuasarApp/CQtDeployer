@@ -1638,7 +1638,7 @@ I created a simple console application using Qt.</p>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QDebug&gt;</span>
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">[])</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;hello CQtDeployer 1.4&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello CQtDeployer 1.4"</span><span class="p">;</span>
 <span class="w">    </span><span class="n">qInfo</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">str</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
@@ -1679,38 +1679,38 @@ CMakeCache.txt<span class="w">  </span>CMakeFiles<span class="w">  </span>cmake_
 And we start cqtdeployer passing it the program without qmake.
 <div class="highlight"><pre><span></span><code>andrei@HP:~/Hello/build$<span class="w"> </span>cqtdeployer<span class="w"> </span>-bin<span class="w"> </span>Hello<span class="w"> </span>
 Deploy<span class="w"> </span>...
-flag<span class="w"> </span>targetDir<span class="w"> </span>not<span class="w">  </span>used.<span class="w"> </span>use<span class="w"> </span>default<span class="w"> </span>target<span class="w"> </span>dir<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Hello/build/DistributionKit&quot;</span>
+flag<span class="w"> </span>targetDir<span class="w"> </span>not<span class="w">  </span>used.<span class="w"> </span>use<span class="w"> </span>default<span class="w"> </span>target<span class="w"> </span>dir<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Hello/build/DistributionKit"</span>
 target<span class="w"> </span>deploy<span class="w"> </span>started!!
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Hello/build/Hello&quot;</span>
-extract<span class="w"> </span>lib<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Hello/build/DistributionKit//bin//Hello&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/lib/libQt5Core.so.5&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/lib/libicuuc.so.56&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/lib/libicui18n.so.56&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/lib/libicudata.so.56&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ar.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_bg.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ca.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_cs.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_da.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_de.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_en.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_es.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_fi.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_fr.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_gd.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_he.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_hu.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_it.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ja.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ko.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_lv.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_pl.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ru.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_sk.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_uk.qm&quot;</span>
-copy<span class="w"> </span>:<span class="w"> </span><span class="s2">&quot;/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_zh_TW.qm&quot;</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Hello/build/Hello"</span>
+extract<span class="w"> </span>lib<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Hello/build/DistributionKit//bin//Hello"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/lib/libQt5Core.so.5"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/lib/libicuuc.so.56"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/lib/libicui18n.so.56"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/lib/libicudata.so.56"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ar.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_bg.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ca.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_cs.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_da.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_de.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_en.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_es.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_fi.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_fr.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_gd.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_he.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_hu.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_it.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ja.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ko.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_lv.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_pl.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_ru.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_sk.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_uk.qm"</span>
+copy<span class="w"> </span>:<span class="w"> </span><span class="s2">"/home/andrei/Qt/5.14.1/gcc_64/translations/qtbase_zh_TW.qm"</span>
 try<span class="w"> </span>deploy<span class="w"> </span>msvc
-deploy<span class="w"> </span><span class="k">done</span>!
+deploy<span class="w"> </span>done!
 </code></pre></div></p>
 <p>Oh miracle, now our application is completely autonomous.
 Check it out.</p>
@@ -1812,22 +1812,22 @@ For example, consider the following qss stylesheet.</p>
 </code></pre></div>
 <p>This is another new function that creates a CQtDeployer.json file, in which we will write our configurations, instead of passing options to the utility.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;binDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;.&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;clear&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;libDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;recursiveDepth&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span>
+<span class="w">    </span><span class="s2">"binDir"</span><span class="o">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"clear"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"libDir"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"recursiveDepth"</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Now let's make 2 packages of 3 of our programs. To do this, specify:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;binDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;.&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;clear&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;libDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;recursiveDepth&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;targetPackage&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Dstro1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Hello1&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Dstro2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Hello2&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Dstro2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Hello3&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="s2">"binDir"</span><span class="o">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"clear"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"libDir"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"recursiveDepth"</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"targetPackage"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Dstro1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello1"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Dstro2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello2"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Dstro2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello3"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div></p>
@@ -1912,15 +1912,15 @@ So, let's see what happened.</p>
 2. Dstro2 - contains the remaining 2.</p>
 <p>Now let's check what happens if all this is packaged by the installer. Add the qtifw option to true in CQtDeployer.json: ** qtifw: true, **.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;binDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;.&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;clear&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;qtifw&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;libDir&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;recursiveDepth&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;targetPackage&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Dstro1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Hello1&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Dstro2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Hello2&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Dstro2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Hello3&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="s2">"binDir"</span><span class="o">:</span><span class="w"> </span><span class="s2">"."</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"clear"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"qtifw"</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"libDir"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"recursiveDepth"</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"targetPackage"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Dstro1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello1"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Dstro2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello2"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Dstro2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello3"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">]</span>
 </code></pre></div>
 <p><img alt="image" src="https://user-images.githubusercontent.com/12465465/77245542-534ce600-6c30-11ea-9323-72ec5e200f39.png" /></p>

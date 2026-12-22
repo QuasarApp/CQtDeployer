@@ -1553,25 +1553,25 @@
 <p><strong>Deployment file</strong> - it's a json file containing the parameters for cqtdeployer. This file supports all parameters except confFile, since this parameter is responsible for connecting and initializing the file itself.</p>
 <h3 id="configuration-file-structure">Configuration file structure<a class="headerlink" href="#configuration-file-structure" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;Bool option&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="err">/</span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;Option&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Value&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;Enumeration-enabled option&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;Value 1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Value 2&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;Value 3&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Bool option"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="err">/</span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Option"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Value"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Enumeration-enabled option"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"Value 1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Value 2"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"Value 3"</span><span class="p">,</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;Option with support for multilevel enumerations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"Option with support for multilevel enumerations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">           </span><span class="s2">&quot;Value A1&quot;</span><span class="p">,</span>
-<span class="w">           </span><span class="s2">&quot;Value A2&quot;</span>
+<span class="w">           </span><span class="s2">"Value A1"</span><span class="p">,</span>
+<span class="w">           </span><span class="s2">"Value A2"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">           </span><span class="s2">&quot;Value B1&quot;</span><span class="p">,</span>
-<span class="w">           </span><span class="s2">&quot;Value B2&quot;</span>
+<span class="w">           </span><span class="s2">"Value B1"</span><span class="p">,</span>
+<span class="w">           </span><span class="s2">"Value B2"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">           </span><span class="s2">&quot;Value C1&quot;</span><span class="p">,</span>
-<span class="w">           </span><span class="s2">&quot;Value C2&quot;</span>
+<span class="w">           </span><span class="s2">"Value C1"</span><span class="p">,</span>
+<span class="w">           </span><span class="s2">"Value C2"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">    </span><span class="p">]</span>
 
@@ -1581,152 +1581,152 @@
 <p>Examples of the contents of this file:</p>
 <p>File without using enumerated parameters
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;noOverwrite&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;bin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;binDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qmlDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;deploySystem&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;deploySystem-with-libc&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qmake&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my/custom/path/to/qmake&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ignore&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ignoreLib.dll&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ignoreEnv&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/my/ignore/path&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;clear&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;force-clear&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;allQmlDependes&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;libDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;recursiveDepth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;extraLibs&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;myExtraLib (libssl)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;extraPlugin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;myExtraPulgin (platforms)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;targetDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Distro&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noStrip&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;extractPlugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noTranslations&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qmlOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;qml&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;libOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lib&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;trOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tr&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;pluginOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;plug&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;binOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;bin&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;recOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rec&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;verbose&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qtifw&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noCheckRPATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noCheckPATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mainApplication&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;this is description for default package&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;deployVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;releaseDate&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;yyyy-MM-dd&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;icon&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/path/main/icon.png&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;publisher&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;main team&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;customScript&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;echo &#39;I am use custom script!!!&#39;&quot;</span>
+<span class="w">    </span><span class="nt">"noOverwrite"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"binDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qmlDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"deploySystem"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"deploySystem-with-libc"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qmake"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my/custom/path/to/qmake"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ignore"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ignoreLib.dll"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ignoreEnv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/my/ignore/path"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"force-clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"allQmlDependes"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"libDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recursiveDepth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extraLibs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myExtraLib (libssl)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extraPlugin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myExtraPulgin (platforms)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"targetDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./Distro"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noStrip"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extractPlugins"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noTranslations"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qmlOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qml"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"libOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"trOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tr"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"pluginOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plug"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"binOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bin"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rec"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"verbose"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qtifw"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noCheckRPATH"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noCheckPATH"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mainApplication"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"this is description for default package"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"deployVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"releaseDate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yyyy-MM-dd"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/main/icon.png"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"publisher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"main team"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"customScript"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo 'I am use custom script!!!'"</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <p>File Using Enumerated Parameters
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;noOverwrite&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;bin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;binDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qmlDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"noOverwrite"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"binDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qmlDir"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;./TestQMLWidgets/&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"./TestQMLWidgets/"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;./qml/for/All&quot;</span>
+<span class="w">            </span><span class="s2">"./qml/for/All"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
 
-<span class="w">    </span><span class="nt">&quot;deploySystem&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;deploySystem-with-libc&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qmake&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;this parameter should contain the path to your qmake, for Windows this field is required. On Linux, you can remove it, then qmake will be found by rpath.&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ignore&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ignoreLib.dll&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ignoreEnv&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/my/ignore/path&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;clear&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;force-clear&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;allQmlDependes&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;libDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;recursiveDepth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;extraLibs&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;myExtraLib (libssl)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;extraPlugin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;myExtraPulgin (platforms)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;targetDir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Distro&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"deploySystem"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"deploySystem-with-libc"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qmake"</span><span class="p">:</span><span class="w"> </span><span class="s2">"this parameter should contain the path to your qmake, for Windows this field is required. On Linux, you can remove it, then qmake will be found by rpath."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ignore"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ignoreLib.dll"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ignoreEnv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/my/ignore/path"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"force-clear"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"allQmlDependes"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"libDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recursiveDepth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extraLibs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myExtraLib (libssl)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extraPlugin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myExtraPulgin (platforms)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"targetDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./Distro"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;/package1/&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;TestOnlyC&quot;</span>
+<span class="w">            </span><span class="s2">"/package1/"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"TestOnlyC"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;/package2/&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;TestQMLWidgets&quot;</span>
+<span class="w">            </span><span class="s2">"/package2/"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"TestQMLWidgets"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;noStrip&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;extractPlugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noTranslations&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qmlOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;qml&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;libOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lib&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;trOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tr&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;pluginOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;plug&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;binOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;bin&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;recOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rec&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;verbose&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;qtifw&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noCheckRPATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;noCheckPATH&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"noStrip"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"extractPlugins"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noTranslations"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qmlOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qml"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"libOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lib"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"trOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tr"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"pluginOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plug"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"binOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bin"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rec"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"verbose"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"qtifw"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noCheckRPATH"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noCheckPATH"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;package2Application&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"package2Application"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;mainApplication&quot;</span>
+<span class="w">            </span><span class="s2">"mainApplication"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;this is description for package &#39;package2&#39;&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"this is description for package 'package2'"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;this is description for default package&quot;</span>
+<span class="w">            </span><span class="s2">"this is description for default package"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;deployVersion&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"deployVersion"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;1.0.0&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"1.0.0"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;1.0.0&quot;</span>
+<span class="w">            </span><span class="s2">"1.0.0"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;releaseDate&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"releaseDate"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;yyyy-MM-dd&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"yyyy-MM-dd"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;yyyy-MM-dd&quot;</span>
+<span class="w">            </span><span class="s2">"yyyy-MM-dd"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;icon&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;/path/icon.png&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"/path/icon.png"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;/path/main/icon.png&quot;</span>
+<span class="w">            </span><span class="s2">"/path/main/icon.png"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;publisher&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"publisher"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;package2&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;team of package2&quot;</span>
+<span class="w">            </span><span class="s2">"package2"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"team of package2"</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;main team&quot;</span>
+<span class="w">            </span><span class="s2">"main team"</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;customScript&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;echo &#39;I am use custom script!!!&#39;&quot;</span>
+<span class="w">    </span><span class="nt">"customScript"</span><span class="p">:</span><span class="w"> </span><span class="s2">"echo 'I am use custom script!!!'"</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <p>The purpose of file is to simplify the cqtdeployer's call and move some of the parameters into a file. The parameters specified in the file have a lower priority than the parameters added to the console at the run.</p>

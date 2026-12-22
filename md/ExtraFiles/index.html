@@ -1548,7 +1548,7 @@
 <p>Or in configFile.json</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="err">...</span>
-<span class="w">    </span><span class="nt">&quot;extraData&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./path/to/my/customFile&quot;</span>
+<span class="w">    </span><span class="nt">"extraData"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./path/to/my/customFile"</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1558,10 +1558,10 @@
 <p>Or in configFile.json</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="err">...</span>
-<span class="w">    </span><span class="nt">&quot;extraData&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;./path/to/my/customFile&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;./path/to/my/customFile2&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;./path/to/my/customFile3&quot;</span>
+<span class="w">    </span><span class="nt">"extraData"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"./path/to/my/customFile"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"./path/to/my/customFile2"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"./path/to/my/customFile3"</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
@@ -1574,11 +1574,11 @@
 <p>Or in configFile.json</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="err">...</span>
-<span class="w">    </span><span class="nt">&quot;extraData&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;./path/to/myScripts.sh&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;./another/path/to/myScripts.sh&quot;</span>
+<span class="w">    </span><span class="nt">"extraData"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"./path/to/myScripts.sh"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"./another/path/to/myScripts.sh"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;extraDataOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;scripts&quot;</span>
+<span class="w">    </span><span class="nt">"extraDataOut"</span><span class="p">:</span><span class="w"> </span><span class="s2">"scripts"</span>
 <span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1589,23 +1589,23 @@
 <h2 id="example-multipacking-application">Example multipacking application.<a class="headerlink" href="#example-multipacking-application" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 
-<span class="w">    </span><span class="nt">&quot;bin&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;myClientExecutable&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;myServerExecutable&quot;</span>
+<span class="w">    </span><span class="nt">"bin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"myClientExecutable"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"myServerExecutable"</span>
 <span class="w">    </span><span class="p">],</span>
 
-<span class="w">    </span><span class="nt">&quot;targetPackage&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Client&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;myClientExecutable&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Server&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;myServerExecutable&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">"targetPackage"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Client"</span><span class="p">,</span><span class="w"> </span><span class="s2">"myClientExecutable"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Server"</span><span class="p">,</span><span class="w"> </span><span class="s2">"myServerExecutable"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
 
-<span class="w">    </span><span class="nt">&quot;extraData&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Client&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;./path/to/clientConfig.conf&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Server&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;./path/to/serverConfig.conf&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">"extraData"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Client"</span><span class="p">,</span><span class="w"> </span><span class="s2">"./path/to/clientConfig.conf"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Server"</span><span class="p">,</span><span class="w"> </span><span class="s2">"./path/to/serverConfig.conf"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;extraDataOut&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Client&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;defaultConfigurations&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span><span class="s2">&quot;Server&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;defaultConfigurations&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="nt">"extraDataOut"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Client"</span><span class="p">,</span><span class="w"> </span><span class="s2">"defaultConfigurations"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"Server"</span><span class="p">,</span><span class="w"> </span><span class="s2">"defaultConfigurations"</span><span class="p">]</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>

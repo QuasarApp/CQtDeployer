@@ -1736,8 +1736,9 @@
 <li>The boolean options are the flags of the <code>QCommandLineParser</code>: they take no value and both the bare token and the dashed form of the name work (<code>clear</code> and <code>-clear</code> are the same).</li>
 <li>The unknown options are rejected by the parser with the "Unknown options" error.</li>
 <li>Some options support enumerations (arrays of values). When initializing such options, specify the list of values through ',' without spaces. If you use any programming language and call the cqtdeployer process, then the array of values must be passed as 1 parameter.</li>
-<li>Some options support redistributions with the ability to select the target for which the flag will be applied. Target and values are separated using the ';' sign. Example -libOut target1;value1,target2;value2,defaultValue.</li>
+<li>Some options support redistributions with the ability to select the target or the package for which the flag will be applied. The target/package and values are separated using the ';' sign. Example -libOut package1;value1,package2;value2,defaultValue. The target and the package names are selectors (the exact/glob semantics, see the <a href="../Packing/#target-selectors">Target selectors</a> and the <a href="../Packing/#package-selectors">Package selectors</a> documentation).</li>
 <li>To include a flag, simply include the flag name in the list of options.</li>
+<li>The values of the path options support the <code>*</code> glob pattern (issue #311): the value that contains the <code>*</code> character is expanded to the files and the folders that match the pattern (example: <code>-bin 'bin/*.exe'</code>), and the shell expansion of the unquoted pattern of the command line is merged by the tool into the single value of the option (example: <code>-bin *.exe</code>), see the <a href="../Packing/#command-line-globs">Command line globs</a> documentation.</li>
 </ul>
 <h2 id="description-of-values-in-the-table">Description of values in the table<a class="headerlink" href="#description-of-values-in-the-table" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1926,7 +1927,7 @@
 <tbody>
 <tr>
 <td>-bin [list,params]</td>
-<td>Files to deploy or folders that contain files to deploy. For example -bin ~/my/project/bin/,~/my/project/bin.exe,~/my/project/runtimeLinking/lib.dll. For files: These files will be unconditional copied to the destination directory, regardless of their format or suffix. For folders: CQtDeployer will enter these folders and non-recursively copy all executable files to the destination directory. Then, CQtDeployer will extract all dependencies of the copied files and search dependencies in system environments and <strong>libDir</strong> paths. <strong>Note</strong>: If CQtDeployer can't find required file then CQtDeployer try find required file in the system PATH enviroment.</td>
+<td>Files to deploy or folders that contain files to deploy. For example -bin ~/my/project/bin/,~/my/project/bin.exe,~/my/project/runtimeLinking/lib.dll. For files: These files will be unconditional copied to the destination directory, regardless of their format or suffix. For folders: CQtDeployer will enter these folders and non-recursively copy all executable files to the destination directory. Then, CQtDeployer will extract all dependencies of the copied files and search dependencies in system environments and <strong>libDir</strong> paths. <strong>Note</strong>: If CQtDeployer can't find required file then CQtDeployer try find required file in the system PATH enviroment. The value supports the <code>*</code> glob pattern (issue #311): the value that contains the <code>*</code> character is expanded to the files and the folders that match the pattern (example: -bin 'bin/*.exe'), the shell expansion of the unquoted pattern is merged by the tool automatically (see the <a href="../Packing/#command-line-globs">Command line globs</a> documentation).</td>
 </tr>
 <tr>
 <td>-binPrefix [prefixPath]</td>
@@ -2045,7 +2046,7 @@
 <tbody>
 <tr>
 <td>-targetPackage [package;tar1,package;tar2]</td>
-<td>Creates a new package and adds 'tar1 and tar2' to it</td>
+<td>Creates a new package and adds 'tar1 and tar2' to it. The target name is a target selector: without the <code>*</code> character it must equal the target name exactly (case-insensitive), with the <code>*</code> character it is a glob pattern and can select several targets (see the <a href="../Packing/#target-selectors">Target selectors</a> documentation)</td>
 </tr>
 <tr>
 <td>-qmlOut [package;path,path]</td>
@@ -2117,6 +2118,7 @@
 </tr>
 </tbody>
 </table>
+<p>The package name of these options is a package selector: without the <code>*</code> character it must equal the package name exactly (case-insensitive), with the <code>*</code> character it is a glob pattern and can select several packages (see the <a href="../Packing/#package-selectors">Package selectors</a> documentation). All the arguments of the tool that select a package (the <code>-name</code>, <code>-description</code>, <code>-deployVersion</code>, <code>-releaseDate</code>, <code>-publisher</code>, <code>-homePage</code>, <code>-prefix</code>, <code>-extraData</code>, <code>-tr</code>, <code>-binOut</code>, <code>-qmlOut</code>, <code>-libOut</code>, <code>-trOut</code>, <code>-pluginOut</code>, <code>-recOut</code>, <code>-extraDataOut</code>, <code>-installDirDeb</code>, <code>-debOut</code>, <code>-zipOut</code>, <code>-appimageOut</code>, <code>-dmgOut</code>, <code>-qmlDir</code>, <code>-extraPlugin</code>, <code>-enablePlugins</code> and the <code>-disablePlugins</code> options) use this single selector (issue #311).</p>
 <h3 id="controll-of-targets-options">Controll of targets options<a class="headerlink" href="#controll-of-targets-options" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2148,6 +2150,7 @@
 </tr>
 </tbody>
 </table>
+<p>The target name of these options is a target selector: without the <code>*</code> character it must equal the target name exactly (case-insensitive), with the <code>*</code> character it is a glob pattern and can select several targets (see the <a href="../Packing/#target-selectors">Target selectors</a> documentation). All the arguments of the tool that select a target (the <code>-targetPackage</code>, <code>-icon</code>, <code>-runScript</code>, <code>-extraDepends</code>, <code>-disableShortCut</code> and the <code>-disableRunScript</code> options) use this single selector (issue #311).</p>
 <h3 id="plugins-control-options">Plugins Control Options<a class="headerlink" href="#plugins-control-options" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2179,6 +2182,7 @@
 </tr>
 </tbody>
 </table>
+<p>The package name of these options is a package selector: without the <code>*</code> character it must equal the package name exactly (case-insensitive), with the <code>*</code> character it is a glob pattern and can select several packages (see the <a href="../Packing/#package-selectors">Package selectors</a> documentation, issue #311).</p>
 <h3 id="qtinstallframework-options">QtInstallFramework options<a class="headerlink" href="#qtinstallframework-options" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

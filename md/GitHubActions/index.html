@@ -1593,8 +1593,8 @@ and macOS with the CQtDeployer deployment step:</p>
 
 <span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="c1"># Leave empty to install the latest stable release,</span>
-<span class="w">  </span><span class="c1"># or set an exact release tag (e.g. &quot;v1.6.2588&quot;) to pin the version.</span>
-<span class="w">  </span><span class="nt">CQT_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">  </span><span class="c1"># or set an exact release tag (e.g. "v1.6.2588") to pin the version.</span>
+<span class="w">  </span><span class="nt">CQT_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
 
 <span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">build</span><span class="p">:</span>
@@ -1609,31 +1609,31 @@ and macOS with the CQtDeployer deployment step:</p>
 
 <span class="w">      </span><span class="c1"># 1. Install Qt (the Qt of the application, for example 6.10.3).</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install Qt (Linux)</span>
-<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == &#39;Linux&#39;</span>
+<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == 'Linux'</span>
 <span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jurplel/install-qt-action@v4.3.0</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;6.10.3&#39;</span>
-<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;desktop&#39;</span>
-<span class="w">          </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;linux_gcc_64&#39;</span>
+<span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'6.10.3'</span>
+<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">'desktop'</span>
+<span class="w">          </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="s">'linux_gcc_64'</span>
 <span class="w">          </span><span class="nt">cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install Qt (Windows)</span>
-<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == &#39;Windows&#39;</span>
+<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == 'Windows'</span>
 <span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jurplel/install-qt-action@v4.3.0</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;6.10.3&#39;</span>
-<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;desktop&#39;</span>
-<span class="w">          </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;win64_mingw&#39;</span>
+<span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'6.10.3'</span>
+<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">'desktop'</span>
+<span class="w">          </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="s">'win64_mingw'</span>
 <span class="w">          </span><span class="nt">cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">          </span><span class="nt">tools</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;tools_mingw1310&#39;</span>
+<span class="w">          </span><span class="nt">tools</span><span class="p">:</span><span class="w"> </span><span class="s">'tools_mingw1310'</span>
 
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install Qt (macOS)</span>
-<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == &#39;macOS&#39;</span>
+<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == 'macOS'</span>
 <span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jurplel/install-qt-action@v4.3.0</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;6.10.3&#39;</span>
-<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;desktop&#39;</span>
-<span class="w">          </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;clang_64&#39;</span>
+<span class="w">          </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">'6.10.3'</span>
+<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="s">'desktop'</span>
+<span class="w">          </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="s">'clang_64'</span>
 <span class="w">          </span><span class="nt">cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 
 <span class="w">      </span><span class="c1"># 2. Build the application (the build system of your project).</span>
@@ -1647,7 +1647,7 @@ and macOS with the CQtDeployer deployment step:</p>
 <span class="w">      </span><span class="c1"># 3. Install CQtDeployer using this custom action.</span>
 <span class="w">      </span><span class="c1">#    With an empty CQT_VERSION the latest stable release is installed.</span>
 <span class="w">      </span><span class="c1">#    To pin a specific release, set CQT_VERSION to the exact release</span>
-<span class="w">      </span><span class="c1">#    tag (e.g. &quot;v1.6.2588&quot;) or pass &quot;version: &lt;tag&gt;&quot; directly.</span>
+<span class="w">      </span><span class="c1">#    tag (e.g. "v1.6.2588") or pass "version: &lt;tag&gt;" directly.</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Setup CQtDeployer</span>
 <span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QuasarApp/cqtdeployer-install-action@v1.2.3</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
@@ -1655,7 +1655,7 @@ and macOS with the CQtDeployer deployment step:</p>
 
 <span class="w">      </span><span class="c1"># 4. Run the deployment for your Qt application.</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deploy Application (Linux / macOS)</span>
-<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == &#39;Linux&#39; || runner.os == &#39;macOS&#39;</span>
+<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == 'Linux' || runner.os == 'macOS'</span>
 <span class="w">        </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bash</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">          </span><span class="no">cqtdeployer -bin build/my_qt_app \</span>
@@ -1665,7 +1665,7 @@ and macOS with the CQtDeployer deployment step:</p>
 <span class="w">            </span><span class="no">qtifw</span>
 
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deploy Application (Windows)</span>
-<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == &#39;Windows&#39;</span>
+<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runner.os == 'Windows'</span>
 <span class="w">        </span><span class="nt">shell</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pwsh</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">          </span><span class="no">cqtdeployer -bin build\my_qt_app.exe -qmake $env:QT_DIR\bin\qmake.exe -qmlDir .\src\qml -libDir build qtifw</span>

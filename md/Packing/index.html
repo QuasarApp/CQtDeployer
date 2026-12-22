@@ -937,6 +937,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#target-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#package-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-line-globs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command line globs
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1485,6 +1518,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#target-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Target selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#package-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-line-globs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command line globs
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1560,7 +1626,7 @@
 <p>Packages with this type creates automaticly.
 By default the distribution have a one main package. You can configure it using <a href="../Options/">Controll of packages options</a>.</p>
 <h4 id="example-set-new-name-for-package">Example (Set new name for package)<a class="headerlink" href="#example-set-new-name-for-package" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>cqtdeployer ... -name &quot;MyPackage&quot;
+<div class="highlight"><pre><span></span><code>cqtdeployer ... -name "MyPackage"
 </code></pre></div>
 <p>If your distribution have a multiple executable files then you can be create a distribution with multiple package.</p>
 <p>One package can contain from 1 to infinity of executable files.</p>
@@ -1573,37 +1639,125 @@ so This example create 2 packages from 2 targets.</p>
 <p>The Next example create a 2 packages from 3 targets.
 <div class="highlight"><pre><span></span><code>cqtdeployer ... -targetPackage myPacage;target1,myPacage;target2,myPacage2;target3
 </code></pre></div></p>
+<h3 id="target-selectors">Target selectors<a class="headerlink" href="#target-selectors" title="Permanent link">&para;</a></h3>
+<p>The target name of the <code>-targetPackage</code>, <code>-icon</code>, <code>-runScript</code>,
+<code>-extraDepends</code>, <code>-disableShortCut</code> and the <code>-disableRunScript</code> options is
+a target selector: every argument of the tool that selects a target uses
+this single selector (issue #311). A selector that does not contain the
+<code>*</code> character selects the one target that has this name exactly (the
+comparison is case-insensitive). A selector that contains <code>*</code> is a glob
+pattern: every <code>*</code> matches any sequence of characters, so one selector
+can select several targets.</p>
+<p>Example: the distribution contains the <code>win32</code>, <code>win64</code> and <code>linux</code>
+targets, the option</p>
+<div class="highlight"><pre><span></span><code>cqtdeployer ... -targetPackage winPackage;win*,linuxPackage;linux
+</code></pre></div>
+<p>creates the <code>winPackage</code> package from the <code>win32</code> and the <code>win64</code>
+targets and the <code>linuxPackage</code> package from the <code>linux</code> target. Without
+the <code>*</code> the <code>win</code> selector would not match any target, because a plain
+selector must equal the target name exactly.</p>
+<p>The pattern of the selector is the <code>*</code> glob and nothing else: the regular
+expression special characters of the selector are matched literally (the
+<code>.</code> of the selector is a dot, not a "any character" wildcard, the <code>?</code>,
+the <code>+</code>, the <code>[</code>, the <code>(</code>, the <code>^</code> and the <code>$</code> are the normal characters
+too), so a regular expression like <code>win.*</code> or <code>win\d+</code> selects no target.
+Write the <code>*</code> glob (<code>win*</code>) instead of the regular expression, or the
+exact name of the target (<code>win32</code>). A selector without a match is not
+ignored silently: the tool prints the "no matches were found for this
+pattern" warning and creates no package for it.</p>
+<p>The selector is the same in the command line and in the JSON
+configuration file of the tool (the <code>-confFile</code> option): the value of the
+option in the configuration file is the selector, so the config file and
+the command line use the single selector of the tool.</p>
 <p>You can also do the same in the config file</p>
 <div class="highlight"><pre><span></span><code>{
-&quot;targetPackage&quot;: [
+"targetPackage": [
         [
-            &quot;myPacage&quot;,
-            &quot;target1&quot;
+            "myPacage",
+            "target1"
         ],
         [
-            &quot;myPacage2&quot;,
-            &quot;target2&quot;
+            "myPacage2",
+            "target2"
         ]
     ]
 }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>{
-&quot;targetPackage&quot;: [
+"targetPackage": [
         [
-            &quot;myPacage&quot;,
-            &quot;target1&quot;
+            "myPacage",
+            "target1"
         ],
         [
-            &quot;myPacage&quot;,
-            &quot;target2&quot;
+            "myPacage",
+            "target2"
         ],
         [
-            &quot;myPacage2&quot;,
-            &quot;target3&quot;
+            "myPacage2",
+            "target3"
         ]
     ]
 }
 </code></pre></div>
+<h3 id="package-selectors">Package selectors<a class="headerlink" href="#package-selectors" title="Permanent link">&para;</a></h3>
+<p>The package name of the package options (<code>-name</code>, <code>-description</code>,
+<code>-deployVersion</code>, <code>-releaseDate</code>, <code>-publisher</code>, <code>-homePage</code>, <code>-prefix</code>,
+<code>-extraData</code>, <code>-tr</code>, <code>-binOut</code>, <code>-qmlOut</code>, <code>-libOut</code>, <code>-trOut</code>,
+<code>-pluginOut</code>, <code>-recOut</code>, <code>-extraDataOut</code>, <code>-installDirDeb</code>, <code>-debOut</code>,
+<code>-zipOut</code>, <code>-appimageOut</code>, <code>-dmgOut</code>, <code>-qmlDir</code>, <code>-extraPlugin</code>,
+<code>-enablePlugins</code> and the <code>-disablePlugins</code> options) is a package
+selector: every argument of the tool that selects a package uses this
+single selector (the same exact/glob semantics of the <a href="#target-selectors">target
+selectors</a>, issue #311). A selector that does not
+contain the <code>*</code> character selects the one package that has this name
+exactly (the comparison is case-insensitive). A selector that contains
+<code>*</code> is a glob pattern: every <code>*</code> matches any sequence of characters, so
+one selector can select several packages. A value without the selector
+(the single level value) is set to the default package.</p>
+<p>Example: the distribution contains the <code>win32Package</code>, <code>win64Package</code>
+and the <code>linuxPackage</code> packages, the option</p>
+<div class="highlight"><pre><span></span><code>cqtdeployer ... -name win*Package;Windows Package
+</code></pre></div>
+<p>sets the <code>Windows Package</code> name to the <code>win32Package</code> and the
+<code>win64Package</code> packages and the <code>linuxPackage</code> package keeps its name.
+Without the <code>*</code> the <code>winPackage</code> selector would not match any package,
+because a plain selector must equal the package name exactly. The
+package selector takes the same selectors as the target selector (the
+<code>*</code> glob, the regular expression special characters are matched
+literally) in the command line and in the JSON configuration file of the
+tool.</p>
+<h3 id="command-line-globs">Command line globs<a class="headerlink" href="#command-line-globs" title="Permanent link">&para;</a></h3>
+<p>The values of the path options (for example the <code>-bin</code> option) support
+the <code>*</code> glob pattern (issue #311): the value that contains the <code>*</code>
+character is expanded to the files and the folders that match the
+pattern, every <code>*</code> matches any sequence of characters and all the other
+characters are matched literally (the pattern is matched against the
+name of the last path component in the directory of the pattern, in the
+current working directory when the pattern is a plain file name).</p>
+<div class="highlight"><pre><span></span><code>cqtdeployer ... -bin 'bin/*.exe'
+</code></pre></div>
+<p>deploys all the executable files of the <code>bin</code> folder.</p>
+<p>The shell (bash, zsh, ...) expands the unquoted glob of the command line
+into the separate file arguments before the tool starts, so the tool
+merges the expanded file list back into the single value of the option
+(the files are joined with the <code>,</code> separator of the list options), the
+unquoted pattern works the same way as the quoted one:</p>
+<div class="highlight"><pre><span></span><code>cqtdeployer ... -bin bin/*.exe qtifw
+</code></pre></div>
+<p>is the same command as the quoted example above (the shell passes the
+<code>bin/app1.exe bin/app2.exe</code> file list to the tool and the tool sets the
+<code>bin</code> option to the <code>bin/app1.exe,bin/app2.exe</code> value).</p>
+<p>The command line of the tool is parsed with the QCommandLineParser-based
+<code>Params::parseParams</code> method of the QuasarAppLib library (the new
+options parser, issues #931 and #311): the <code>-option value</code>, the
+<code>-option=value</code> and the <code>--option value</code> forms of the options work, the
+bare tokens of the command line (the <code>qtifw</code>, <code>deb</code>, ... flags) are the
+positional arguments of the parser, and the <code>DeployCore::fixShellExpandedGlobs</code>
+function merges the file arguments of the shell-expanded glob back into
+the single value of the option before the parse, so every form of the
+command line works with the globs the same way (see the <a href="../Options/#options-general-rules">Options
+general rules</a> documentation).</p>
 <h2 id="manual-packages">Manual Packages<a class="headerlink" href="#manual-packages" title="Permanent link">&para;</a></h2>
 <p>Manual packages is packages created by user template.
 For example you have a aplication that must be execute a complex script on the debian package or the installer.
@@ -1618,18 +1772,18 @@ for example i am deploy application with the "MyExample" name, so my custom temp
 <p>Your folder with the templates must be contains folders with same names as packages.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code>{
-&quot;targetPackage&quot;: [
+"targetPackage": [
         [
-            &quot;myPacage&quot;,
-            &quot;target1&quot;
+            "myPacage",
+            "target1"
         ],
         [
-            &quot;myPacage&quot;,
-            &quot;target2&quot;
+            "myPacage",
+            "target2"
         ],
         [
-            &quot;myPacage2&quot;,
-            &quot;target3&quot;
+            "myPacage2",
+            "target3"
         ]
     ]
 }

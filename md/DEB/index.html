@@ -1683,13 +1683,13 @@ To create a new package, use the -targetPackage [package; tar1] option</p>
 </ul>
 <p>Or you can describe packages in <a href="../DeployConfigFile/">configuration file</a></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;package&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;tar1&quot;</span>
+<span class="w">        </span><span class="s2">"package"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"tar1"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="p">],</span>
-<span class="nt">&quot;deb&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="nt">"deb"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
@@ -1728,17 +1728,17 @@ package).</p>
 </code></pre></div>
 <p>For include your templates into your destribution you need to add path of the Debian templates folder into deployConfig.json</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="nt">&quot;targetPackage&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="nt">"targetPackage"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;debPackage1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;tar1&quot;</span>
+<span class="w">        </span><span class="s2">"debPackage1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"tar1"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;debPackage2&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;tar2&quot;</span>
+<span class="w">        </span><span class="s2">"debPackage2"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"tar2"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="p">],</span>
-<span class="nt">&quot;deb&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Debian templates&quot;</span>
+<span class="nt">"deb"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./Debian templates"</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="initialization-of-the-debian-template">Initialization of the debian template<a class="headerlink" href="#initialization-of-the-debian-template" title="Permanent link">&para;</a></h2>
