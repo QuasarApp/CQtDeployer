@@ -103,10 +103,31 @@ jobs:
 
     - name: Set reusable strings
       # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
+      # The build directory must not be <workspace>/build on the macOS
+      # runners. The CQtDeployer release that the cqtdeployer-install-action
+      # step downloads carries absolute rpaths to the build tree of the
+      # release build machine
+      # (/Users/runner/work/CQtDeployer/CQtDeployer/build/...), which is the
+      # same path as the workspace of the macOS runners of this repository
+      # (the previous runs of this workflow build into <workspace>/build).
+      # The rpaths of the release binary are searched by dyld before the
+      # @executable_path rpath that the install action adds, so as soon as a
+      # build tree exists
+      # at <workspace>/build, the installed release tool resolves its
+      # libQuasarApp.dylib / libDeploy.dylib dependencies to the freshly
+      # built libraries of the checked out revision instead of the ones bundled
+      # with the release. When the checked out revision changes the ABI of
+      # those libraries (as the QuasarAppLib update of the issue #931 does),
+      # the release tool aborts with a dyld "Symbol not found" error (exit
+      # code 134) as soon as the deploy target invokes it (the macOS failure
+      # of the CMake Release Builder run of the PR #928 head). Building into a
+      # directory that does not collide with the baked-in rpaths keeps the
+      # release tool on its own bundled libraries (the same fix as the build
+      # directory rename of the PR workflow, the 0c11d0fe commit).
       id: strings
       shell: bash
       run: |
-        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+        echo "build-output-dir=${{ github.workspace }}/build-cqt" >> "$GITHUB_OUTPUT"
 
     - name: Install CQtDeployer
       uses: QuasarApp/cqtdeployer-install-action@main

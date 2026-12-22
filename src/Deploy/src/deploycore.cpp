@@ -26,6 +26,24 @@
 
 #include <LIEF/MachO.hpp>
 
+// The system API of the host platform for the resolution of the path of
+// the executable file of the process (the DeployCore::executableDir
+// method, the fallback for the processes without the QCoreApplication
+// instance, the review of the PR #928).
+#ifdef Q_OS_DARWIN
+#include <mach-o/dyld.h>
+#endif
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#else
+#include <unistd.h>
+#endif
+
+#include <QCoreApplication>
+
+#include <vector>
+
 //QString DeployCore::qtDir = "";
 //QStringList DeployCore::extraPaths = QStringList();
 
@@ -555,7 +573,11 @@ QList<QCommandLineOption> DeployCore::avilableOptions() {
                               " CCQtDeployer will enter these folders and non-recursively copy all executable files to the destination directory."
                               " Then, CQtDeployer will extract all dependencies of the copied files and search dependencies in system environments and libDir paths."
                               "**Note**: If CQtDeployer can't find required file then"
-                              " CQtDeployer try find required file in the system PATH enviroment.",
+                              " CQtDeployer try find required file in the system PATH enviroment."
+                              " The option value supports the '*' glob pattern (issue #311): a value that contains the"
+                              " '*' character is expanded to the files and the folders that match the pattern"
+                              " (example: -bin 'bin/*.exe'), the shell expansion of the unquoted pattern is merged"
+                              " by the tool automatically.",
                               "{list,params}"));
 
     options.append(makeOption({"binPrefix"},
@@ -571,7 +593,10 @@ QList<QCommandLineOption> DeployCore::avilableOptions() {
                               "", "{params}"));
 
     options.append(makeOption({"qmlDir"},
-                              "Sets path to Qml data dir",
+                              "Sets path to Qml data dir. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "-qmlDir ~/my/project/qml", "{params}"));
 
     options.append(makeOption({"qmake"},
@@ -622,7 +647,10 @@ QList<QCommandLineOption> DeployCore::avilableOptions() {
 
     options.append(makeOption({"runScript"},
                               "forces cqtdeployer swap default run script to new from the arguments of option."
-                              " This option copy all content from input file and insert all code into runScript.sh or .bat",
+                              " This option copy all content from input file and insert all code into runScript.sh or .bat. "
+                              "The target is a target selector: without the '*' character it must equal the target name exactly "
+                              "(case-insensitive) and a selector that contains the '*' character is a glob pattern that can select "
+                              "several targets (issue #311).",
                               "cqtdeployer -runScript \"myTargetMame;path/to/my/myCustomLaunchScript.sh,myTargetSecondMame;path/to/my/mySecondCustomLaunchScript.sh\"",
                               "{list,params}"));
 
@@ -634,61 +662,112 @@ QList<QCommandLineOption> DeployCore::avilableOptions() {
 
     options.append(makeOption({"targetPackage"},
                               "Creates a new package and adds 'tar1 and tar2' to it. "
-                              "If you want configure the package that do not have any targets use the allowEmptyPackages option.",
+                              "If you want configure the package that do not have any targets use the allowEmptyPackages option. "
+                              "The target name is a target selector: without the '*' character it must equal the target name exactly "
+                              "(case-insensitive) and a selector that contains the '*' character is a glob pattern that can select "
+                              "several targets (issue #311).",
                               "", "{package;tar1,package;tar2}"));
 
     options.append(makeOption({"qmlOut"},
-                              "Sets path to qml out directory", "", "{package;path,path}"));
+                              "Sets path to qml out directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;path,path}"));
 
     options.append(makeOption({"libOut"},
-                              "Sets path to libraries out directory", "", "{package;path,path}"));
+                              "Sets path to libraries out directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;path,path}"));
 
     options.append(makeOption({"trOut"},
-                              "Sets path to Sets path to translations out directory", "", "{package;path,path}"));
+                              "Sets path to Sets path to translations out directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;path,path}"));
 
     options.append(makeOption({"pluginOut"},
-                              "Sets path to plugins out directory", "", "{package;path,path}"));
+                              "Sets path to plugins out directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;path,path}"));
 
     options.append(makeOption({"binOut"},
-                              "Sets path to binary out directory", "", "{package;path,path}"));
+                              "Sets path to binary out directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;path,path}"));
 
     options.append(makeOption({"recOut"},
-                              "Sets path to recurses out directory", "", "{package;path,path}"));
+                              "Sets path to recurses out directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;path,path}"));
 
     options.append(makeOption({"extraDataOut"},
-                              "Sets path to extra data files out directory. By Default it is root dir of the distribution.",
+                              "Sets path to extra data files out directory. By Default it is root dir of the distribution. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;path,path}"));
 
     options.append(makeOption({"name"},
                               "Sets name for a package."
-                              "If this if you do not specify a package, the value will be assigned to the default package (\"\")",
+                              "If this if you do not specify a package, the value will be assigned to the default package (\"\"). "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;val,val}"));
 
     options.append(makeOption({"description"},
-                              "Sets description for a package", "", "{package;val,val}"));
+                              "Sets description for a package. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;val,val}"));
 
     options.append(makeOption({"deployVersion"},
-                              "Sets version for a package", "", "{package;val,val}"));
+                              "Sets version for a package. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;val,val}"));
 
     options.append(makeOption({"releaseDate"},
-                              "Sets release date for a package", "", "{package;val,val}"));
+                              "Sets release date for a package. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;val,val}"));
 
     options.append(makeOption({"publisher"},
-                              "Sets publisher for a package", "", "{package;val,val}"));
+                              "Sets publisher for a package. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;val,val}"));
 
     options.append(makeOption({"homePage"},
-                              "Sets the home page url for a package", "", "{package;val,val}"));
+                              "Sets the home page url for a package. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;val,val}"));
 
     options.append(makeOption({"prefix"},
-                              "Sets the prefix for the package relatively a target directory ",
+                              "Sets the prefix for the package relatively a target directory. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;val,val}"));
 
     options.append(makeOption({"extraData"},
-                              "Adds the extra files or directories like a target. The selected directory will be copy to the extraDataOut location with save own structure.",
+                              "Adds the extra files or directories like a target. The selected directory will be copy to the extraDataOut location with save own structure. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;val,val}"));
 
     options.append(makeOption({"tr"},
-                              "Adds qm files into the translations folder.", "", "{package;val,val}"));
+                              "Adds qm files into the translations folder. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).", "", "{package;val,val}"));
 
     options.append(makeOption({"license"},
                               "Sets the license file that is inserted into the installer and the deb packages (issue #456). "
@@ -701,31 +780,53 @@ QList<QCommandLineOption> DeployCore::avilableOptions() {
                               "{path/to/licenseFile}"));
 
     options.append(makeOption({"icon"},
-                              "Sets path to icon for a targets", "", "{target;val,val}"));
+                              "Sets path to icon for a targets. "
+                              "The target is a target selector: without the '*' character it must equal the target name exactly "
+                              "(case-insensitive) and a selector that contains the '*' character is a glob pattern that can select "
+                              "several targets (issue #311).", "", "{target;val,val}"));
 
     options.append(makeOption({"disableRunScript"},
-                              "Disables a generation of run script for selected targets", "", "{target;val,val}"));
+                              "Disables a generation of run script for selected targets. "
+                              "The target is a target selector: without the '*' character it must equal the target name exactly "
+                              "(case-insensitive) and a selector that contains the '*' character is a glob pattern that can select "
+                              "several targets (issue #311).", "", "{target;val,val}"));
 
     options.append(makeOption({"disableShortCut"},
-                              "Disables a generation of shortcut for selected targets", "", "{target;val,val}"));
+                              "Disables a generation of shortcut for selected targets. "
+                              "The target is a target selector: without the '*' character it must equal the target name exactly "
+                              "(case-insensitive) and a selector that contains the '*' character is a glob pattern that can select "
+                              "several targets (issue #311).", "", "{target;val,val}"));
 
     options.append(makeOption({"extraDepends"},
-                              "Adds extra dependencies for target, if target is skipped then for rest of all targets",
-                              "Example -extraDepends libssl.so or -targetPackage packageName;myExecutable -extraDepends packageName;libssl.so",
+                              "Adds extra dependencies for target, if target is skipped then for rest of all targets. "
+                              "The target is a target selector: without the '*' character it must equal the target name exactly "
+                              "(case-insensitive) and a selector that contains the '*' character is a glob pattern that can select "
+                              "several targets (issue #311).",
+                              "Example -extraDepends libssl.so (all targets) or -extraDepends myExecutable;libssl.so "
+                              "or -extraDepends win*;libssl.so (all the targets that match the 'win*' pattern)",
                               "{target;val,val}"));
 
     options.append(makeOption({"extraPlugin"},
-                              "Sets an additional path to third-party application plug-in",
+                              "Sets an additional path to third-party application plug-in. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;val1;val2,SingeleVal}"));
 
     options.append(makeOption({"enablePlugins"},
-                              "Enables additional plugins for distribution."
+                              "Enables additional plugins for distribution. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311)."
                               " By default disabled next plugins: " + PluginsParser::defaultForbidenPlugins().join(',') + " if you want enable"
                               " it then use '-enablePlugins " + PluginsParser::defaultForbidenPlugins().join(',') + "' option",
                               "", "{package;val1;val2,SingeleVa}"));
 
     options.append(makeOption({"disablePlugins"},
                               "Disables plugins for distribution. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311)."
                               "You can disable any plugin of your Qt build, just see the yourQtFolder/plugins forlder for available plugins."
                               " Example if you want disable qxcb plugin: -disablePlugins qxcb."
                               " Note that the name of the plugin is indicated without its extension",
@@ -784,26 +885,228 @@ QList<QCommandLineOption> DeployCore::avilableOptions() {
                               "{binarycreator command}"));
 
     options.append(makeOption({"debOut"},
-                              "Sets name of the output debian file. This option can be work with multiple packages",
+                              "Sets name of the output debian file. This option can be work with multiple packages. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;name}"));
 
     options.append(makeOption({"installDirDeb"},
-                              "Sets install target directory fordebian package (by default it is /opt path)",
+                              "Sets install target directory fordebian package (by default it is /opt path). "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{params}"));
 
     options.append(makeOption({"zipOut"},
-                              "Sets name of the output zip arrhive. This option can be work with multiple packages",
+                              "Sets name of the output zip arrhive. This option can be work with multiple packages. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;name}"));
 
     options.append(makeOption({"appimageOut"},
-                              "Sets name of the output AppImage file. This option can be work with multiple packages",
+                              "Sets name of the output AppImage file. This option can be work with multiple packages. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;name}"));
 
     options.append(makeOption({"dmgOut"},
-                              "Sets name of the output DMG file. This option can be work with multiple packages",
+                              "Sets name of the output DMG file. This option can be work with multiple packages. "
+                              "The package name is a package selector: without the '*' character it must equal the package "
+                              "name exactly (case-insensitive) and a selector that contains the '*' character is a glob "
+                              "pattern that can select several packages (issue #311).",
                               "", "{package;name}"));
 
     return options;
+}
+
+QStringList DeployCore::fixShellExpandedGlobs(const QStringList &args) {
+
+    // The names of the options of the tool: every argument of the command
+    // line that matches one of the names is an option (the QCommandLineOption
+    // names of the options table have no leading dash and the bare token
+    // form of the boolean options of the command line is stored with the
+    // empty value by the Params::parseParams method of the QuasarAppLib
+    // library), the rest of the arguments without the '-' prefix are the
+    // file arguments of the shell-expanded globs.
+    QSet<QString> knownOptions;
+
+    auto addOptionNames = [&knownOptions](const QList<QCommandLineOption> &list) {
+        for (const auto &option : list) {
+            // QCommandLineOption::names() returns the list by value, so the
+            // names are stored in the local variable first (the
+            // std::as_const(option.names()) form does not compile).
+            const QStringList names = option.names();
+            for (const QString &name : names) {
+                knownOptions.insert(name);
+            }
+        }
+    };
+
+    addOptionNames(avilableOptions());
+    addOptionNames(QuasarAppUtils::Params::availableArguments());
+
+    auto isKnownOption = [&knownOptions](const QString &arg) {
+        return knownOptions.contains(arg) || knownOptions.contains('-' + arg);
+    };
+
+    QStringList result;
+
+    // The index of the value argument of the last option in the @a result
+    // list. The file argument that is not the option of the tool is merged
+    // into this value (the value slot is valid until the next boolean
+    // option or the option without the value).
+    int valueSlot = -1;
+
+    for (int i = 0; i < args.size(); ++i) {
+        const QString &arg = args[i];
+
+        if (!arg.startsWith('-')) {
+
+            if (isKnownOption(arg)) {
+                // A boolean option of the tool (the options without the
+                // '-' prefix are passed as the single argument).
+                result.append(arg);
+                valueSlot = -1;
+            } else if (valueSlot != -1) {
+                // A file argument of the shell-expanded glob: merge it
+                // into the value of the option that the file belongs to.
+                result[valueSlot] += getSeparator(0) + arg;
+            } else {
+                // An argument without the known option: keep it as is
+                // (the parser of the tool will handle it).
+                result.append(arg);
+            }
+
+            continue;
+        }
+
+        if (arg.contains('=')) {
+            // The value is inlined into the option argument (the parser of
+            // the tool splits the argument by the '=' separator).
+            result.append(arg);
+            valueSlot = result.size() - 1;
+            continue;
+        }
+
+        // A dash option: the parser of the tool takes the next argument
+        // (that does not start with the '-' prefix) as its value.
+        if (i + 1 < args.size() && !args[i + 1].startsWith('-')) {
+            result.append(arg);
+            result.append(args[i + 1]);
+            valueSlot = result.size() - 1;
+            i++;
+        } else {
+            // The option is passed without the value (the parser of the
+            // tool will report the missing argument).
+            result.append(arg);
+            valueSlot = -1;
+        }
+    }
+
+    return result;
+}
+
+QStringList DeployCore::expandGlob(const QString &pattern) {
+
+    if (!pattern.contains('*')) {
+        return {pattern};
+    }
+
+    // The pattern is matched against the name of the last path component in
+    // the directory of the pattern (in the current working directory when
+    // the pattern is a plain file name).
+    int dirSeparator = -1;
+    for (int i = pattern.size() - 1; i >= 0; --i) {
+        if (pattern[i] == '/' || pattern[i] == '\\') {
+            dirSeparator = i;
+            break;
+        }
+    }
+
+    QString dirPath = ".";
+    QString fileName = pattern;
+    if (dirSeparator != -1) {
+        dirPath = pattern.left(dirSeparator);
+        fileName = pattern.mid(dirSeparator + 1);
+    }
+
+    QDir dir(dirPath);
+    if (!dir.exists()) {
+        return {};
+    }
+
+    QStringList matches;
+    for (const auto &file : dir.entryList({fileName},
+                                          QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot,
+                                          QDir::Name)) {
+        matches.append(dirPath == "." ? file : dir.filePath(file));
+    }
+
+    return matches;
+}
+
+QString DeployCore::executableDir() {
+
+    // The QCoreApplication::applicationDirPath method of the Qt (the
+    // ready-made Qt solution for the directory of the executable file,
+    // the review of the PR #928): the method is used when the
+    // QCoreApplication instance of the process is available. The
+    // QCoreApplication::instance check is required: for the processes
+    // without the instance the applicationDirPath method prints the
+    // "Please instantiate the QApplication object first" warning and
+    // returns the empty string, and the empty value of the appDir
+    // variable of the deploy configuration puts the current working
+    // directory (the empty path of the QDir class) into the ignore
+    // environment of the deploy and rejects the libDir options that
+    // point to the child directories of the working directory.
+    if (QCoreApplication::instance()) {
+        const QString dir = QCoreApplication::applicationDirPath();
+        if (!dir.isEmpty()) {
+            return dir;
+        }
+    }
+
+    // The fallback for the processes without the QCoreApplication
+    // instance: the path of the executable file is resolved with the
+    // system API of the host platform (the /proc/self/exe link of the
+    // Linux, the _NSGetExecutablePath function of the macOS and the
+    // GetModuleFileName function of the Windows, the same mechanism of
+    // the Params::getCurrentExecutableDir method of the QuasarAppLib
+    // library that the parseParams method of the new parser fills).
+    QString exePath;
+
+#ifdef Q_OS_WIN
+    {
+        wchar_t buffer[MAX_PATH] = {};
+        const DWORD size = GetModuleFileNameW(nullptr, buffer, MAX_PATH);
+        if (size > 0) {
+            exePath = QString::fromWCharArray(buffer, int(size));
+        }
+    }
+#elif defined(Q_OS_DARWIN)
+    {
+        uint32_t size = 0;
+        _NSGetExecutablePath(nullptr, &size);
+        std::vector<char> buffer(size);
+        if (size > 0 && _NSGetExecutablePath(buffer.data(), &size) == 0) {
+            exePath = QString::fromUtf8(buffer.data(), int(size));
+        }
+    }
+#else
+    {
+        char buffer[2048] = {};
+        const ssize_t size = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
+        if (size > 0) {
+            buffer[size] = '\0';
+            exePath = QString::fromUtf8(buffer, int(size));
+        }
+    }
+#endif
+
+    return QFileInfo(exePath).absolutePath();
 }
 
 void DeployCore::help() {
