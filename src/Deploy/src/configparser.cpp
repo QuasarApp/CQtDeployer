@@ -836,15 +836,6 @@ void ConfigParser::initCustomPlatform() {
 
 bool ConfigParser::parseDeployMode(bool checkBin) {
 
-    if (QuasarAppUtils::Params::isEndable("deploySystem-with-libc")) {
-
-        qWarning() << "You are using a deprecated option \"deploySystem-with-libc\"."
-                      " In this version this option is no different from \"deploySystem\"."
-                      " Please use the deploySystem option.";
-
-        QuasarAppUtils::Params::setEnable("deploySystem", true );
-    }
-
     if (!checkSnapPermisions()) {
         return false;
     }
