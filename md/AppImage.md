@@ -75,6 +75,18 @@ root layout:
 
 The AppImage is created with the `appimagetool` tool.
 
+### The working directory of the AppImage
+
+The AppImage preserves the working directory of the caller (issue #937):
+the AppImage runtime launches the `AppRun` script with the working
+directory of the user, and the generated `AppRun` script does not change
+it, so the application runs in the directory of the user and not in the
+mounted folder of the AppImage (the `/tmp/.mount_*` folder of the
+runtime). The CQtDeployer tool itself uses the current directory for the
+default target dir (the `./DistributionKit` folder, see the [Options.md](Options.md)
+documentation), so the CQtDeployer AppImage deploys the targets to the
+`DistributionKit` folder of the directory of the user.
+
 ### The appimagetool tool
 
 All the tools required to create an AppImage are included within the
