@@ -15,6 +15,25 @@
 #include <QFile>
 #include <QFileInfo>
 
+namespace {
+
+// The message handler of the unknown option error pins of the
+// commandLineParser test: it collects the qCritical messages of the
+// Params::parseParams method (the QCommandLineParser error text of the
+// failed parse) into the buffer the pointer names. QtMessageHandler is a
+// function pointer type, so the handler can not capture the buffer (a
+// capturing lambda does not convert to it).
+QString *capturedCriticalMessages = nullptr;
+
+void captureCriticalMessage(QtMsgType type, const QMessageLogContext &,
+                            const QString &message) {
+    if (type == QtCriticalMsg && capturedCriticalMessages != nullptr) {
+        *capturedCriticalMessages += message + QLatin1Char('\n');
+    }
+}
+
+} // namespace
+
 void DeployCoreTest::initTestCase() {
 }
 
@@ -645,8 +664,42 @@ void DeployCoreTest::commandLineParser() {
     QVERIFY(QuasarAppUtils::Params::isEndable("version"));
 
     // The unknown dashed option of the command line is a hard error (the
-    // QCommandLineParser error).
-    QVERIFY(!parseToolCommandLine({"-nope"}));
+    // QCommandLineParser error). The parser runs in the
+    // QCommandLineParser::ParseAsLongOptions single dash word option mode
+    // (the QuasarAppLib update of the issue #941, the mode the Qt tools -
+    // uic, rcc - parse their arguments with): the unknown single dash
+    // option is reported by the name that the user typed it (the native
+    // error text of the Qt library), not by the character list of the
+    // compacted short option mode of the default Qt parsing mode.
+    {
+        QString criticalMessages;
+        capturedCriticalMessages = &criticalMessages;
+        qInstallMessageHandler(captureCriticalMessage);
+        const bool nopeParsed = parseToolCommandLine({"-nope"});
+        qInstallMessageHandler(nullptr);
+        capturedCriticalMessages = nullptr;
+        QVERIFY(!nopeParsed);
+        QVERIFY2(criticalMessages.contains(QLatin1String("Unknown option 'nope'.")),
+                 qPrintable(QStringLiteral(
+                     "The '-nope' token was not reported as the unknown option "
+                     "'nope': %1").arg(criticalMessages)));
+    }
+
+    // The two unknown options of the command line are listed by their
+    // names (the plural native Qt error text of the parser).
+    {
+        QString criticalMessages;
+        capturedCriticalMessages = &criticalMessages;
+        qInstallMessageHandler(captureCriticalMessage);
+        const bool bothParsed = parseToolCommandLine({"-nope", "-nada"});
+        qInstallMessageHandler(nullptr);
+        capturedCriticalMessages = nullptr;
+        QVERIFY(!bothParsed);
+        QVERIFY2(criticalMessages.contains(QLatin1String("Unknown options: nope, nada.")),
+                 qPrintable(QStringLiteral(
+                     "The '-nope -nada' tokens were not reported as the unknown "
+                     "options 'nope, nada': %1").arg(criticalMessages)));
+    }
 
     // The unknown argument without the '-' prefix is the positional
     // argument of the parser: it is stored with the empty value and the

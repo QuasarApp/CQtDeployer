@@ -43,7 +43,6 @@ File without using enumerated parameters
     "binDir": "./",
     "qmlDir": "./",
     "deploySystem": false,
-    "deploySystem-with-libc": false,
     "qmake": "my/custom/path/to/qmake",
     "ignore": "ignoreLib.dll",
     "ignoreEnv": "/my/ignore/path",
@@ -97,7 +96,6 @@ File Using Enumerated Parameters
     ],
 
     "deploySystem": false,
-    "deploySystem-with-libc": false,
     "qmake": "this parameter should contain the path to your qmake, for Windows this field is required. On Linux, you can remove it, then qmake will be found by rpath.",
     "ignore": "ignoreLib.dll",
     "ignoreEnv": "/my/ignore/path",
