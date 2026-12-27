@@ -6,6 +6,15 @@
 # of the deployed package - the LD_LIBRARY_PATH, the QML and the
 # plugin paths - before it launches the main executable).
 #
+# The working directory of the caller is preserved (issue #937): the
+# AppImage runtime launches this script with the working directory of
+# the user, so the script must not change it to the AppDir (the
+# /tmp/.mount_* folder of the runtime), otherwise the application runs
+# in the mounted folder of the AppImage instead of the directory of
+# the user (the CQtDeployer tool itself uses the current directory for
+# the default target dir). The $DIR anchor of the exec command is
+# required, because the sh exec resolves the names without a slash
+# through the PATH.
+#
 DIR="$(cd "$(dirname "$0")" && pwd)"
-cd "$DIR"
 exec "$DIR/$EXEC" "$@"
