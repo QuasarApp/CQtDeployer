@@ -1032,6 +1032,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-working-directory-of-the-appimage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The working directory of the AppImage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-appimagetool-tool" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1473,6 +1484,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-working-directory-of-the-appimage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The working directory of the AppImage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-appimagetool-tool" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1554,6 +1576,16 @@ root layout:</p>
 <span class="w">    </span>└──<span class="w"> </span>bin/...<span class="w">           </span>-<span class="w"> </span>the<span class="w"> </span>deployed<span class="w"> </span>files<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>package
 </code></pre></div>
 <p>The AppImage is created with the <code>appimagetool</code> tool.</p>
+<h3 id="the-working-directory-of-the-appimage">The working directory of the AppImage<a class="headerlink" href="#the-working-directory-of-the-appimage" title="Permanent link">&para;</a></h3>
+<p>The AppImage preserves the working directory of the caller (issue #937):
+the AppImage runtime launches the <code>AppRun</code> script with the working
+directory of the user, and the generated <code>AppRun</code> script does not change
+it, so the application runs in the directory of the user and not in the
+mounted folder of the AppImage (the <code>/tmp/.mount_*</code> folder of the
+runtime). The CQtDeployer tool itself uses the current directory for the
+default target dir (the <code>./DistributionKit</code> folder, see the <a href="../Options/">Options.md</a>
+documentation), so the CQtDeployer AppImage deploys the targets to the
+<code>DistributionKit</code> folder of the directory of the user.</p>
 <h3 id="the-appimagetool-tool">The appimagetool tool<a class="headerlink" href="#the-appimagetool-tool" title="Permanent link">&para;</a></h3>
 <p>All the tools required to create an AppImage are included within the
 CQtDeployer package (much like the Qt Installer Framework tools), so the
