@@ -507,19 +507,19 @@ void DeployCoreTest::commandLineParser() {
     // options parser of the issue #931). The real option pipeline of the
     // tool runs in the main function of the tool: the
     // fixShellExpandedGlobs reconstruction of the shell-expanded '*' globs
-    // (issue #311), the fixOptionalValueOptions repair of the flag form of
-    // the deb and the qtifw options (issue #938) and the
-    // Params::parseParams method with the options table of the DeployCore
-    // class (the QCommandLineOption list). The parsed options are stored in
+    // (issue #311) and the Params::parseParams method with the options table
+    // of the DeployCore class (the QCommandLineOption list) and the
+    // singleOption list of the deb and the qtifw options (issue #938, the
+    // flag form of their optional value). The parsed options are stored in
     // the QuasarAppUtils::Params storage that the ConfigParser of the tool
     // reads.
 
     // The real option pipeline of the tool (the main function).
     auto parseToolCommandLine = [](const QStringList &args) {
         return QuasarAppUtils::Params::parseParams(
-                    DeployCore::fixOptionalValueOptions(
-                        DeployCore::fixShellExpandedGlobs(args)),
-                    DeployCore::avilableOptions());
+                    DeployCore::fixShellExpandedGlobs(args),
+                    DeployCore::avilableOptions(), {},
+                    QStringList{QStringLiteral("deb"), QStringLiteral("qtifw")});
     };
 
     // The basic deploy command line: the dash option with the value and
@@ -573,8 +573,8 @@ void DeployCoreTest::commandLineParser() {
     // templates: the deb and the qtifw options are set with the empty value
     // (the isEndable form of the options, the default templates of the
     // packages) and the option tokens that follow them are parsed as the
-    // options (the fixOptionalValueOptions repair of the flag form of the
-    // optional value options of the tool).
+    // options (the singleOption repair of the flag form of the optional
+    // value options of the tool).
     QuasarAppUtils::Params::clearParsedData();
     QVERIFY(parseToolCommandLine({"-bin", "app", "--noQt", "--deb", "--qtifw"}));
     QCOMPARE(QuasarAppUtils::Params::getArg("bin"), QString("app"));
@@ -717,8 +717,8 @@ void DeployCoreTest::commandLineParser() {
     // the next argument), even when the next argument starts with the '-'
     // prefix: the '-qtifw' argument of the '-bin -qtifw' command line is
     // the value of the '-bin' option. The '-qtifw' argument is the flag
-    // form of the qtifw option (issue #938), so the fixOptionalValueOptions
-    // method repairs it to the '--qtifw=' empty value form before the
+    // form of the qtifw option (issue #938), so the singleOption repair
+    // rewrites it to the '--qtifw=' empty value form before the
     // parse and the '-bin' option takes the repaired argument as its value
     // (the argument is consumed as the value of the '-bin' option, the
     // qtifw option is not set by the command line).

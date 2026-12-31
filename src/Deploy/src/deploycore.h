@@ -369,37 +369,6 @@ public:
     static QStringList fixShellExpandedGlobs(const QStringList &args);
 
     /**
-     * @brief fixOptionalValueOptions This method repairs the flag form of
-     * the optional value options of the tool (the deb and the qtifw options,
-     * issue #938). The deb and the qtifw options take an optional value: the
-     * path to the custom template of the package. The option without the
-     * value (the flag form of the command line, the 'cqtdeployer -bin app
-     * --noQt --deb --qtifw' command of the issue #938) creates the package
-     * with the default template of the tool, and the option with the value
-     * ('-deb path/to/templates') creates the package with the custom
-     * template. The QCommandLineOption class has no "optional value" mode
-     * (the option is a flag or it takes the value), so the options are
-     * registered in the options table as the value options of the
-     * QCommandLineParser (the parser takes the next argument of the command
-     * line as the value of them even when the argument is another option),
-     * and the flag form of the command line is repaired here: the option
-     * token that is not followed by the value (the end of the command line,
-     * the '--' separator or the next option token) is rewritten to the empty
-     * value form ('-deb=' / '--deb='), so the QCommandLineParser stores the
-     * empty value of the option (the isEndable form of the option, the
-     * default template of the package) and the next argument of the command
-     * line is parsed as the option. The '-deb=path' and '--deb=path' forms
-     * of the command line (the inlined value) are not changed: they carry
-     * the value already, so they also accept the template paths that start
-     * with the '-' character.
-     * @param args This is the command line arguments of the tool (without
-     * the name of the executable file).
-     * @return the command line arguments with the flag form of the optional
-     * value options rewritten to the empty value form.
-     */
-    static QStringList fixOptionalValueOptions(const QStringList &args);
-
-    /**
      * @brief expandGlob This method expands the '*' glob pattern of the
      * issue #311 to the files and the folders that match the pattern. The
      * pattern is matched against the name of the last path component in

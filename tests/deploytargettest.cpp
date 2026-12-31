@@ -49,8 +49,8 @@ TargetInfo makeTarget(const QString &path, const QString &name) {
  * @brief parseConsole - parses the @a args of the command line with the real
  *  command line pipeline of the tool: the DeployCore::fixShellExpandedGlobs
  *  merge of the file arguments of the shell-expanded '*' globs, the
- *  DeployCore::fixOptionalValueOptions repair of the flag form of the deb and
- *  the qtifw options (issue #938) and the QCommandLineParser based
+ *  singleOption list of the deb and the qtifw options (issue #938, the flag
+ *  form of their optional value) and the QCommandLineParser based
  *  Params::parseParams method with the options table of the DeployCore class.
  *  The tests set the options of the tool this way, the same way as the user
  *  types them into the command line (issue #311, the review of the PR #928:
@@ -59,9 +59,9 @@ TargetInfo makeTarget(const QString &path, const QString &name) {
  */
 bool parseConsole(const QStringList &args) {
     return QuasarAppUtils::Params::parseParams(
-                DeployCore::fixOptionalValueOptions(
-                    DeployCore::fixShellExpandedGlobs(args)),
-                DeployCore::avilableOptions());
+                DeployCore::fixShellExpandedGlobs(args),
+                DeployCore::avilableOptions(), {},
+                QStringList{QStringLiteral("deb"), QStringLiteral("qtifw")});
 }
 
 } // namespace
