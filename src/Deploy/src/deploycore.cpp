@@ -1009,6 +1009,69 @@ QStringList DeployCore::fixShellExpandedGlobs(const QStringList &args) {
     return result;
 }
 
+QStringList DeployCore::fixOptionalValueOptions(const QStringList &args) {
+
+    // The optional value options of the tool (issue #938): the deb and the
+    // qtifw options create the package with the default template of the tool
+    // when the option has no value (the flag form of the command line, the
+    // 'cqtdeployer -bin app --noQt --deb --qtifw' command of the issue #938)
+    // and with the custom template when the option has the path value
+    // ('-deb path/to/templates'). The QCommandLineOption class has no
+    // "optional value" mode, so the options are registered in the options
+    // table as the value options of the QCommandLineParser (the parser takes
+    // the next argument of the command line as the value of them even when
+    // the argument is another option, so the '--deb --qtifw' command line
+    // stored the '--qtifw' argument as the value of the deb option and the
+    // qtifw option was lost), and the flag form of the command line is
+    // repaired here: the option token that is not followed by the value is
+    // rewritten to the empty value form ('-deb=' / '--deb='), so the
+    // QCommandLineParser stores the empty value of the option (the isEndable
+    // form of the option, the default template of the package) and the next
+    // argument of the command line is parsed as the option. The '-deb=path'
+    // and '--deb=path' forms (the inlined value) are not changed: they carry
+    // the value already, so they also accept the template paths that start
+    // with the '-' character.
+    static const QStringList optionalValueOptions{QStringLiteral("deb"),
+                                                  QStringLiteral("qtifw")};
+
+    QStringList result;
+    result.reserve(args.size());
+
+    for (int i = 0; i < args.size(); ++i) {
+        const QString &arg = args.at(i);
+
+        // The option token without the inlined '=' value of the argument
+        // (the '-deb', '--deb', '-qtifw' and '--qtifw' forms of the command
+        // line; the '-deb=path' and '--deb=path' forms carry the value
+        // already and they are not changed).
+        const bool isOptionToken = arg.startsWith(QLatin1Char('-')) && arg.size() > 1;
+        const bool hasInlinedValue = arg.contains(QLatin1Char('='));
+
+        QString name;
+        if (isOptionToken && !hasInlinedValue) {
+            name = arg.startsWith(QLatin1String("--")) ? arg.mid(2) : arg.mid(1);
+        }
+
+        if (!isOptionToken || hasInlinedValue || !optionalValueOptions.contains(name)) {
+            result.append(arg);
+            continue;
+        }
+
+        // The value of the option is the next argument only when it is
+        // present and it is not another option token (the arguments that
+        // start with the '-' prefix and the '--' separator of the command
+        // line). When the value is missing, the option token is rewritten to
+        // the empty value form, so the QCommandLineParser stores the empty
+        // value of the option and the next argument is parsed as the option.
+        const bool hasValue = (i + 1 < args.size())
+                && !args.at(i + 1).startsWith(QLatin1Char('-'));
+
+        result.append(hasValue ? arg : arg + QLatin1Char('='));
+    }
+
+    return result;
+}
+
 QStringList DeployCore::expandGlob(const QString &pattern) {
 
     if (!pattern.contains('*')) {

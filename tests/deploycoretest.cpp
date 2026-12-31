@@ -507,15 +507,18 @@ void DeployCoreTest::commandLineParser() {
     // options parser of the issue #931). The real option pipeline of the
     // tool runs in the main function of the tool: the
     // fixShellExpandedGlobs reconstruction of the shell-expanded '*' globs
-    // (issue #311) and the Params::parseParams method with the options
-    // table of the DeployCore class (the QCommandLineOption list). The
-    // parsed options are stored in the QuasarAppUtils::Params storage
-    // that the ConfigParser of the tool reads.
+    // (issue #311), the fixOptionalValueOptions repair of the flag form of
+    // the deb and the qtifw options (issue #938) and the
+    // Params::parseParams method with the options table of the DeployCore
+    // class (the QCommandLineOption list). The parsed options are stored in
+    // the QuasarAppUtils::Params storage that the ConfigParser of the tool
+    // reads.
 
     // The real option pipeline of the tool (the main function).
     auto parseToolCommandLine = [](const QStringList &args) {
         return QuasarAppUtils::Params::parseParams(
-                    DeployCore::fixShellExpandedGlobs(args),
+                    DeployCore::fixOptionalValueOptions(
+                        DeployCore::fixShellExpandedGlobs(args)),
                     DeployCore::avilableOptions());
     };
 
@@ -561,6 +564,64 @@ void DeployCoreTest::commandLineParser() {
     QVERIFY(parseToolCommandLine({"qtifw"}));
     QVERIFY(QuasarAppUtils::Params::isEndable("qtifw"));
     QCOMPARE(QuasarAppUtils::Params::getArg("qtifw"), QString(""));
+
+    // The flag form of the deb and the qtifw options (issue #938): the
+    // 'cqtdeployer -bin app --noQt --deb --qtifw' command line of the issue
+    // (the issue writes the '--qifw' name, the real name of the Qt
+    // Installer Framework option is 'qtifw', the 'qif' option was renamed to
+    // 'qtifw' in the issue #738) creates both packages with the default
+    // templates: the deb and the qtifw options are set with the empty value
+    // (the isEndable form of the options, the default templates of the
+    // packages) and the option tokens that follow them are parsed as the
+    // options (the fixOptionalValueOptions repair of the flag form of the
+    // optional value options of the tool).
+    QuasarAppUtils::Params::clearParsedData();
+    QVERIFY(parseToolCommandLine({"-bin", "app", "--noQt", "--deb", "--qtifw"}));
+    QCOMPARE(QuasarAppUtils::Params::getArg("bin"), QString("app"));
+    QVERIFY(QuasarAppUtils::Params::isEndable("noQt"));
+    QVERIFY(QuasarAppUtils::Params::isEndable("deb"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("deb"), QString(""));
+    QVERIFY(QuasarAppUtils::Params::isEndable("qtifw"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("qtifw"), QString(""));
+
+    // The single dash flag forms of the deb and the qtifw options with the
+    // option tokens that follow them (the '-deb -bin app -qtifw -zip'
+    // command line: the deb and the qtifw options are the flags and the
+    // '-bin' and the '-zip' options are parsed).
+    QuasarAppUtils::Params::clearParsedData();
+    QVERIFY(parseToolCommandLine({"-deb", "-bin", "app", "-qtifw", "-zip"}));
+    QVERIFY(QuasarAppUtils::Params::isEndable("deb"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("deb"), QString(""));
+    QCOMPARE(QuasarAppUtils::Params::getArg("bin"), QString("app"));
+    QVERIFY(QuasarAppUtils::Params::isEndable("qtifw"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("qtifw"), QString(""));
+    QVERIFY(QuasarAppUtils::Params::isEndable("zip"));
+
+    // The deb option without the value at the end of the command line and
+    // at the '--' separator (the '-bin app -deb' and the '-bin app -deb --'
+    // command lines: the dashed option without the value is the flag form
+    // of the option, it is not the 'Missing value after' error of the
+    // QCommandLineParser).
+    QuasarAppUtils::Params::clearParsedData();
+    QVERIFY(parseToolCommandLine({"-bin", "app", "-deb"}));
+    QCOMPARE(QuasarAppUtils::Params::getArg("bin"), QString("app"));
+    QVERIFY(QuasarAppUtils::Params::isEndable("deb"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("deb"), QString(""));
+
+    QuasarAppUtils::Params::clearParsedData();
+    QVERIFY(parseToolCommandLine({"-bin", "app", "-deb", "--"}));
+    QVERIFY(QuasarAppUtils::Params::isEndable("deb"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("deb"), QString(""));
+
+    // The value form of the deb and the qtifw options is not changed by the
+    // flag form repair (the '-deb path/to/templates' and the
+    // '-qtifw=path/to/template' command lines: the custom template paths of
+    // the packages, the separated and the inlined value forms).
+    QuasarAppUtils::Params::clearParsedData();
+    QVERIFY(parseToolCommandLine({"-deb", "path/to/templates",
+                                  "-qtifw=path/to/template"}));
+    QCOMPARE(QuasarAppUtils::Params::getArg("deb"), QString("path/to/templates"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("qtifw"), QString("path/to/template"));
 
     // The init option: the bare form (the positional argument with the
     // empty value) and the documented '-init multi' form of the command
@@ -655,10 +716,16 @@ void DeployCoreTest::commandLineParser() {
     // value (the rules of the QCommandLineParser: the value is taken from
     // the next argument), even when the next argument starts with the '-'
     // prefix: the '-qtifw' argument of the '-bin -qtifw' command line is
-    // the value of the '-bin' option.
+    // the value of the '-bin' option. The '-qtifw' argument is the flag
+    // form of the qtifw option (issue #938), so the fixOptionalValueOptions
+    // method repairs it to the '--qtifw=' empty value form before the
+    // parse and the '-bin' option takes the repaired argument as its value
+    // (the argument is consumed as the value of the '-bin' option, the
+    // qtifw option is not set by the command line).
     QuasarAppUtils::Params::clearParsedData();
     QVERIFY(parseToolCommandLine({"-bin", "-qtifw"}));
-    QCOMPARE(QuasarAppUtils::Params::getArg("bin"), QString("--qtifw"));
+    QCOMPARE(QuasarAppUtils::Params::getArg("bin"), QString("--qtifw="));
+    QVERIFY(!QuasarAppUtils::Params::isEndable("qtifw"));
 
     // The failed parse of the command line clears the storage of the
     // options of the tool (the parseParams method drops the parsed data

@@ -43,6 +43,19 @@ int main(int argc, char *argv[]) {
     // glob is deployed).
     params = DeployCore::fixShellExpandedGlobs(params);
 
+    // The deb and the qtifw options take an optional value: the path to the
+    // custom template of the package (issue #938). The QCommandLineOption
+    // class has no "optional value" mode, so the options are registered in
+    // the options table as the value options of the QCommandLineParser and
+    // the flag form of the command line (the 'cqtdeployer -bin app --noQt
+    // --deb --qtifw' command of the issue #938) is repaired by the
+    // DeployCore::fixOptionalValueOptions method: the option token that is
+    // not followed by the value is rewritten to the empty value form
+    // ('--deb=' / '--qtifw='), so the parser stores the empty value of the
+    // option (the default template of the package) and the next argument of
+    // the command line is parsed as the option.
+    params = DeployCore::fixOptionalValueOptions(params);
+
     // The command line of the tool is parsed with the QCommandLineParser
     // based Params::parseParams method of the QuasarAppLib library (the
     // official Qt command line parser, issues #931 and #311): the options

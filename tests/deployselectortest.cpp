@@ -150,12 +150,15 @@ bool DeploySelectorTest::parseConsole(const QStringList &args) {
     // The real command line pipeline of the tool: the main function of the
     // CQtDeployer console tool merges the file arguments of the shell
     // expanded '*' globs back into the single value of the option (the issue
-    // #311 manual testing of the PR #928) and parses the command line with
-    // the QCommandLineParser based Params::parseParams method with the
-    // options table of the DeployCore class. The parsed options are stored
-    // in the QuasarAppUtils::Params storage that the ConfigParser reads.
+    // #311 manual testing of the PR #928), repairs the flag form of the deb
+    // and the qtifw optional value options (the issue #938) and parses the
+    // command line with the QCommandLineParser based Params::parseParams
+    // method with the options table of the DeployCore class. The parsed
+    // options are stored in the QuasarAppUtils::Params storage that the
+    // ConfigParser reads.
     return QuasarAppUtils::Params::parseParams(
-                DeployCore::fixShellExpandedGlobs(args),
+                DeployCore::fixOptionalValueOptions(
+                    DeployCore::fixShellExpandedGlobs(args)),
                 DeployCore::avilableOptions());
 }
 
